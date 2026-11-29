@@ -258,7 +258,7 @@ ros2 topic info /rc_car/cmd_vel --no-daemon    # Publisher 1, Subscription 1
 |:---:|:---:|:---:|:---:|:---:|
 | `linear.x > 0` | `linear.x < 0` | `angular.z > 0` | `angular.z < 0` | 모두 0 |
 | <img src="media/forward.gif" width="150"> | <img src="media/backward.gif" width="150"> | <img src="media/left.gif" width="150"> | <img src="media/right.gif" width="150"> | <img src="media/stop.gif" width="150"> |
-| 두 바퀴 모두 앞으로 | 두 바퀴 모두 뒤로 | 왼쪽 ⬇ 오른쪽 ⬆<br>(위에서 볼 때 반시계) | 왼쪽 ⬆ 오른쪽 ⬇<br>(위에서 볼 때 시계) | `f`로 달리다가<br>`s`를 누르면 바로 멈춤 |
+| 두 바퀴 모두 앞으로 | 두 바퀴 모두 뒤로 | 왼쪽 ⬇ 오른쪽 ⬆<br>(위에서 볼 때 반시계) | 왼쪽 ⬆ 오른쪽 ⬇<br>(위에서 볼 때 시계) | 움직이다가 `s`를 누르면<br>2초가 되기 전에 바로 멈춤 |
 
 <details>
 <summary><b>더 알아보기: 노트북 코드와 RC카 코드는 왜 모양이 다른가 (펼치기)</b></summary>
