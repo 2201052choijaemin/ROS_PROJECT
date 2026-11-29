@@ -1,9 +1,11 @@
 # 구현 1 (11/30): 노트북 키보드로 RC카 움직이기 (ROS 2 + micro-ROS)
 
 <p align="center">
-  <img src="media/forward.gif" width="230" alt="전진">
-  <img src="media/left.gif" width="230" alt="좌회전">
-  <img src="media/right.gif" width="230" alt="우회전">
+  <img src="media/forward.gif" width="170" alt="전진">
+  <img src="media/backward.gif" width="170" alt="후진">
+  <img src="media/left.gif" width="170" alt="좌회전">
+  <img src="media/right.gif" width="170" alt="우회전">
+  <img src="media/stop.gif" width="170" alt="정지">
 </p>
 
 > **한 문장 소개**: 노트북에서 키(`f`, `b`, `l`, `r`, `s`)를 누르면 **ROS 2** 명령이 **Wi-Fi**를 타고 RC카로 가서 바퀴가 움직입니다.
@@ -252,10 +254,11 @@ ros2 topic info /rc_car/cmd_vel --no-daemon    # Publisher 1, Subscription 1
 
 **실제 동작** (위 그림의 갈래가 실제로 이렇게 움직입니다)
 
-| ⬆ 전진 (`linear.x > 0`) | ↺ 좌회전 (`angular.z > 0`) | ↻ 우회전 (`angular.z < 0`) | ⏱ 2초 뒤 자동 정지 |
-|:---:|:---:|:---:|:---:|
-| <img src="media/forward.gif" width="190"> | <img src="media/left.gif" width="190"> | <img src="media/right.gif" width="190"> | <img src="media/autostop.gif" width="190"> |
-| 앞으로 이동 | 왼쪽 바퀴 ⬇, 오른쪽 ⬆<br>(위에서 볼 때 반시계) | 왼쪽 ⬆, 오른쪽 바퀴 ⬇<br>(위에서 볼 때 시계) | 아래 막대 = 명령 후 지난 시간 |
+| ⬆ 전진 | ⬇ 후진 | ↺ 좌회전 | ↻ 우회전 | ■ 정지 |
+|:---:|:---:|:---:|:---:|:---:|
+| `linear.x > 0` | `linear.x < 0` | `angular.z > 0` | `angular.z < 0` | 모두 0 |
+| <img src="media/forward.gif" width="150"> | <img src="media/backward.gif" width="150"> | <img src="media/left.gif" width="150"> | <img src="media/right.gif" width="150"> | <img src="media/stop.gif" width="150"> |
+| 두 바퀴 모두 앞으로 | 두 바퀴 모두 뒤로 | 왼쪽 ⬇ 오른쪽 ⬆<br>(위에서 볼 때 반시계) | 왼쪽 ⬆ 오른쪽 ⬇<br>(위에서 볼 때 시계) | `f`로 달리다가<br>`s`를 누르면 바로 멈춤 |
 
 <details>
 <summary><b>더 알아보기: 노트북 코드와 RC카 코드는 왜 모양이 다른가 (펼치기)</b></summary>
@@ -285,10 +288,9 @@ ros2 topic info /rc_car/cmd_vel --no-daemon    # Publisher 1, Subscription 1
 |---|---|---|
 | RC카가 ROS 2 노드로 접속 | ✅ | Agent 화면 `session established`, `ros2 node list`에 `/motor_sub` (5장 ①②) |
 | 명령 발행과 수신 | ✅ | `Publisher count 1 / Subscription count 1`, 키를 누르면 `Publish` 로그 (5장 ③) |
-| 전진·좌회전·우회전 | ✅ | 6.3의 영상 |
-| 후진·정지 | ✅ | `b`, `s` 키 (영상은 없음. 코드 갈래는 6.3 그림) |
+| 전진·후진·좌회전·우회전·정지 | ✅ | 6.3의 영상 5개 |
 | 속도 10단계 조절 | ✅ | `+`/`−` 키, PWM 25~255 |
-| 2초 자동 정지 | ✅ | 6.3의 "2초 뒤 자동 정지" 영상 |
+| 2초 자동 정지 | ✅ | 명령 1번이면 2초 뒤 스스로 멈춤 (6.3 그림 오른쪽 아래) |
 | 연결이 끊기면 정지하고 자동 재연결 | ✅ | 상태 관리로 구현 (6.2). Agent가 늦게 켜져도 RC카가 계속 찾다가 접속 |
 | OTA 무선 업로드 | ✅ | RC카에서 USB를 빼고 Wi-Fi로 프로그램 교체 |
 
@@ -348,7 +350,7 @@ ros2 topic info /rc_car/cmd_vel --no-daemon    # Publisher 1, Subscription 1
 │   ├── 06_callback.png             motor_sub 명령 처리 그림
 │   └── 07_code_structure.png       코드 전체 지도
 ├── media/                      ← 동작 영상 (소리 없는 GIF)
-│   ├── forward.gif  left.gif  right.gif  autostop.gif
+│   └── forward.gif  backward.gif  left.gif  right.gif  stop.gif
 ├── scripts/
 │   └── start_agent.sh          ← micro-ROS Agent 실행
 └── src/rc_car/                 ← ROS 2 패키지 (모터 부분)
