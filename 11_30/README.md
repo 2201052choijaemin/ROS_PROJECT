@@ -1,4 +1,4 @@
-# 구현 1 (11/30): 노트북 키보드로 RC카 움직이기 (ROS 2 + micro-ROS)
+# 구현 1 (11/30): PC 키보드로 RC카 움직이기 (ROS 2 + micro-ROS)
 
 <p align="center">
   <img src="media/forward.gif" width="170" alt="전진">
@@ -8,7 +8,7 @@
   <img src="media/stop.gif" width="170" alt="정지">
 </p>
 
-> **한 문장 소개**: 노트북에서 키(`f`, `b`, `l`, `r`, `s`)를 누르면 **ROS 2** 명령이 **Wi-Fi**를 타고 RC카로 가서 바퀴가 움직입니다.
+> **한 문장 소개**: PC에서 키(`f`, `b`, `l`, `r`, `s`)를 누르면 **ROS 2** 명령이 **Wi-Fi**를 타고 RC카로 가서 바퀴가 움직입니다.
 > RC카에 달린 작은 보드(**ESP32-CAM**) **안에서도 ROS 2가 돌아가게** 만든 것이 핵심입니다(**micro-ROS**).
 >
 > **이번 구현의 범위**: RC카를 **움직이는 부분(모터)**. LED와 카메라는 따로 만들어 시험하는 중이라 여기서는 다루지 않습니다.
@@ -21,7 +21,7 @@
 |---|---|
 | [1. 무엇을 만들었나](#1-무엇을-만들었나) | 전체 그림, ROS 2 기본 단어 3개 |
 | [2. micro-ROS와 Agent](#2-micro-ros와-agent-무엇이고-왜-썼나) | 무엇이고 왜 썼나 |
-| [3. 연결 구조 (통신 블럭도)](#3-연결-구조-통신-블럭도) | 노트북, Wi-Fi, RC카가 어떻게 이어져 있나 |
+| [3. 연결 구조 (통신 블럭도)](#3-연결-구조-통신-블럭도) | PC, Wi-Fi, RC카가 어떻게 이어져 있나 |
 | [4. 명령 하나가 바퀴까지 가는 길](#4-명령-하나가-바퀴까지-가는-길) | `f` 한 번에 데이터가 어떻게 바뀌나 |
 | [5. 직접 실행한 화면](#5-직접-실행한-화면) | 실제 터미널 캡처 + 동작 영상 |
 | [6. 소스코드 쉽게 보기](#6-소스코드-쉽게-보기) | 그림으로 보는 코드 |
@@ -37,18 +37,18 @@
 ![무엇을 만들었나](images/00_overview.png)
 
 **쉽게 말하면**
-- 노트북 프로그램 **motor_pub**이 키보드 입력을 "이동 명령"으로 바꿔 ROS 2 게시판(**토픽** `/rc_car/cmd_vel`)에 올립니다.
+- PC 프로그램 **motor_pub**이 키보드 입력을 "이동 명령"으로 바꿔 ROS 2 게시판(**토픽** `/rc_car/cmd_vel`)에 올립니다.
 - RC카 보드 안의 프로그램 **motor_sub**가 그 게시판을 **구독**하고 있다가, 새 명령이 오면 바퀴 모터를 돌립니다.
-- 노트북과 RC카 사이는 **Wi-Fi**로 이어져 있고, **micro-ROS Agent**가 둘 사이의 통역을 맡습니다(2장).
+- PC와 RC카 사이는 **Wi-Fi**로 이어져 있고, **micro-ROS Agent**가 둘 사이의 통역을 맡습니다(2장).
 
 | 항목 | 내용 |
 |---|---|
-| 목표 | 노트북 키보드로 RC카의 **전진·후진·좌회전·우회전·정지**와 **속도(10단계)**를 조절한다 |
+| 목표 | PC 키보드로 RC카의 **전진·후진·좌회전·우회전·정지**와 **속도(10단계)**를 조절한다 |
 | 핵심 방식 | **micro-ROS**: RC카 보드(ESP32) **안에서 ROS 2 노드가 돌아가며** 명령을 **직접 받는다** |
 | 사용 토픽 | `/rc_car/cmd_vel` (메시지 종류 `geometry_msgs/msg/Twist` = 이동 명령) |
-| 노트북 쪽 노드 | `motor_pub` (C++): 키 입력을 이동 명령으로 바꿔 **발행** |
+| PC 쪽 노드 | `motor_pub` (C++): 키 입력을 이동 명령으로 바꿔 **발행** |
 | RC카 쪽 노드 | `motor_sub` (C, micro-ROS): 명령을 **구독**해 모터를 돌림 |
-| 중계 프로그램 | `micro-ROS Agent`: 노트북의 ROS 2와 RC카를 이어 주는 **통역사** |
+| 중계 프로그램 | `micro-ROS Agent`: PC의 ROS 2와 RC카를 이어 주는 **통역사** |
 | 안전 장치 | 명령 1번에 **2초만** 움직이고 자동 정지. 연결이 끊기면 **즉시 정지** |
 
 <details>
@@ -57,9 +57,9 @@
 | 구분 | 내용 |
 |---|---|
 | RC카 | Keyestudio ESP32-CAM 카메라 로봇카 키트 (ESP32-CAM 보드, 모터 드라이버, DC 모터 2개, 18650 배터리) |
-| 노트북 | Windows 11, **WSL2 Ubuntu 24.04**, **ROS 2 Jazzy** |
+| PC | Windows 11, **WSL2 Ubuntu 24.04**, **ROS 2 Jazzy** |
 | RC카 프로그램 개발 | arduino-cli, ESP32 코어 2.0.17, `micro_ros_arduino` v2.0.8-jazzy |
-| 통신 | 노트북과 RC카가 **같은 2.4GHz 공유기**에 Wi-Fi로 연결 |
+| 통신 | PC와 RC카가 **같은 2.4GHz 공유기**에 Wi-Fi로 연결 |
 
 </details>
 
@@ -126,13 +126,13 @@ ESP32는 1초마다 Agent에게 ping을 보내 연결을 확인하고, 대답이
 
 ![통신 블럭도](images/01_comm_block.png)
 
-**그림 읽는 법**: 상자 하나가 기능 하나이고, 화살표는 데이터가 흐르는 방향입니다. 왼쪽(노트북)에서 오른쪽(바퀴)으로 따라가면 됩니다.
+**그림 읽는 법**: 상자 하나가 기능 하나이고, 화살표는 데이터가 흐르는 방향입니다. 왼쪽(PC)에서 오른쪽(바퀴)으로 따라가면 됩니다.
 
 | 번호 | 위치 | 하는 일 |
 |---|---|---|
-| ① | 노트북 | 터미널에서 `motor_pub`을 실행하고 키(`f`·`b`·`l`·`r`·`s`)를 누른다 |
-| ② | 노트북 | `motor_pub`이 키를 **Twist 메시지**(이동 명령)로 바꿔 `/rc_car/cmd_vel`에 **발행**한다 |
-| ③ | 노트북 | **Agent**가 메시지를 RC카용 **작은 패킷**으로 바꿔 Wi-Fi(UDP 8888번)로 보낸다 |
+| ① | PC | 터미널에서 `motor_pub`을 실행하고 키(`f`·`b`·`l`·`r`·`s`)를 누른다 |
+| ② | PC | `motor_pub`이 키를 **Twist 메시지**(이동 명령)로 바꿔 `/rc_car/cmd_vel`에 **발행**한다 |
+| ③ | PC | **Agent**가 메시지를 RC카용 **작은 패킷**으로 바꿔 Wi-Fi(UDP 8888번)로 보낸다 |
 | ④ | RC카 | 보드 안의 ROS 노드 `motor_sub`가 `/rc_car/cmd_vel`을 **구독**해 메시지를 받는다 |
 | ⑤ | RC카 | 받은 숫자를 보고 어떤 동작인지 판단한다 |
 | ⑥ | RC카 | 모터 핀 4개에 **PWM 신호**(전기 세기)를 내보내고, **2초 뒤 스스로 멈춘다** |
@@ -171,7 +171,7 @@ ESP32는 1초마다 Agent에게 ping을 보내 연결을 확인하고, 대답이
 
 **③에서 `f`를 누르면 실제로 이렇게 움직입니다** ⏩
 
-- 노트북 화면에 `Publish: linear.x = 4.00` 로그가 찍히는 순간 RC카가 앞으로 갑니다.
+- PC 화면에 `Publish: linear.x = 4.00` 로그가 찍히는 순간 RC카가 앞으로 갑니다.
 - 키는 **글자를 누른 뒤 Enter**를 쳐야 전달됩니다.
 - 속도는 `+`와 `−` 키로 1~10단계 중에서 고릅니다. 처음 값은 4단계입니다.
 
@@ -183,7 +183,7 @@ ESP32는 1초마다 Agent에게 ping을 보내 연결을 확인하고, 대답이
 <details>
 <summary><b>직접 따라 해 보려면: 빌드, 업로드, 실행 명령어 (펼치기)</b></summary>
 
-**① 노트북 쪽 빌드 (처음 1번)**
+**① PC 쪽 빌드 (처음 1번)**
 ```bash
 # 이 폴더의 src/rc_car 를 ~/ros2_ws/src/rc_car 로 복사한 뒤
 cd ~/ros2_ws
@@ -192,7 +192,7 @@ source install/setup.bash
 ```
 
 **② RC카에 프로그램 올리기**
-- `motor_sub.cpp`의 `ssid`, `password`(공유기)와 `agent_ip`(노트북 IP)를 자기 환경에 맞게 고칩니다.
+- `motor_sub.cpp`의 `ssid`, `password`(공유기)와 `agent_ip`(PC IP)를 자기 환경에 맞게 고칩니다.
 - 보드 설정: `esp32:esp32:esp32cam:PartitionScheme=min_spiffs`, 라이브러리: `micro_ros_arduino` (jazzy)
 - 처음 한 번은 **USB**로 올리고, 그 뒤로는 **OTA**(Wi-Fi 무선 업로드)로 USB 없이 올립니다.
 
@@ -221,11 +221,11 @@ ros2 topic info /rc_car/cmd_vel --no-daemon    # Publisher 1, Subscription 1
 
 ## 6. 소스코드 쉽게 보기
 
-코드는 **2개 파일**이 전부입니다. 노트북에서 도는 **보내는 코드**와 RC카에서 도는 **받는 코드**입니다.
+코드는 **2개 파일**이 전부입니다. PC에서 도는 **보내는 코드**와 RC카에서 도는 **받는 코드**입니다.
 
 | 파일 | 어디서 실행 | 한 줄 설명 |
 |---|---|---|
-| [`motor_pub.cpp`](src/rc_car/src/motor_pub.cpp) | 노트북 | 키를 읽어 이동 명령을 **보낸다** (Publisher) |
+| [`motor_pub.cpp`](src/rc_car/src/motor_pub.cpp) | PC | 키를 읽어 이동 명령을 **보낸다** (Publisher) |
 | [`motor_sub.cpp`](src/rc_car/src/motor_sub.cpp) | RC카 보드 | 이동 명령을 **받아** 바퀴를 돌린다 (Subscriber) |
 
 ### 6.1 motor_pub.cpp: 키를 누르면 명령이 나가기까지
@@ -241,7 +241,7 @@ ros2 topic info /rc_car/cmd_vel --no-daemon    # Publisher 1, Subscription 1
 
 - **setup()**: 전원을 켜면 **딱 한 번** 실행됩니다. 모터를 멈추고, Wi-Fi에 접속하고, Agent 주소를 기억합니다.
 - **loop()**: **계속 반복**하면서 Agent와의 연결을 **전화 통화처럼** 관리합니다. 전화를 걸고, 통화하는 동안 확인하고, 끊기면 멈춘 뒤 다시 겁니다.
-- 덕분에 **노트북과 RC카 중 무엇을 먼저 켜도** 알아서 연결됩니다.
+- 덕분에 **PC와 RC카 중 무엇을 먼저 켜도** 알아서 연결됩니다.
 
 ### 6.3 motor_sub.cpp ②: 명령을 받으면 바퀴를 어떻게 돌리나
 
@@ -261,9 +261,9 @@ ros2 topic info /rc_car/cmd_vel --no-daemon    # Publisher 1, Subscription 1
 | 두 바퀴 모두 앞으로 | 두 바퀴 모두 뒤로 | 왼쪽 ⬇ 오른쪽 ⬆<br>(위에서 볼 때 반시계) | 왼쪽 ⬆ 오른쪽 ⬇<br>(위에서 볼 때 시계) | 좌회전하다가 `s`를 누르면<br>2초가 되기 전에 바로 멈춤 |
 
 <details>
-<summary><b>더 알아보기: 노트북 코드와 RC카 코드는 왜 모양이 다른가 (펼치기)</b></summary>
+<summary><b>더 알아보기: PC 코드와 RC카 코드는 왜 모양이 다른가 (펼치기)</b></summary>
 
-| | 노트북: `motor_pub` | RC카: `motor_sub` |
+| | PC: `motor_pub` | RC카: `motor_sub` |
 |---|---|---|
 | 언어와 라이브러리 | C++ / **rclcpp** | C / **rclc** (micro-ROS) |
 | 메시지 타입 | `geometry_msgs::msg::Twist` | `geometry_msgs__msg__Twist` (C 구조체) |
@@ -357,7 +357,7 @@ ros2 topic info /rc_car/cmd_vel --no-daemon    # Publisher 1, Subscription 1
     ├── CMakeLists.txt
     ├── package.xml
     └── src/
-        ├── motor_pub.cpp       ← 노트북: 보내는 코드
+        ├── motor_pub.cpp       ← PC: 보내는 코드
         ├── motor_sub.cpp       ← RC카: 받는 코드 (micro-ROS)
         └── motor_sub.ino       ← 빈 파일 (arduino-cli가 폴더를 인식하게 하는 표시용)
 ```
