@@ -290,9 +290,24 @@ ros2 topic info /rc_car/cmd_vel --no-daemon    # Publisher 1, Subscription 1
 
 </details>
 
-### 6.4 전체 코드로 보는 통신 부분
+### 6.4 PC와 RC카는 어떻게 대화하나 (통신 코드)
 
-전체 코드 사진에서 **통신을 맡은 줄을 색으로 칠하고 번호를 붙였습니다.** 오른쪽 설명 칸의 번호와 맞춰 보면 됩니다. 색이 없는 흐린 줄은 키 입력이나 모터 제어처럼 통신과 관계없는 부분입니다.
+![PC와 RC카는 어떻게 대화하나](images/09_code_flow.png)
+
+ROS 2 통신은 **택배**와 비슷합니다.
+
+| 택배 | ROS 2 | 이 프로젝트 |
+|---|---|---|
+| 상자 모양 | 메시지 타입 | `geometry_msgs/msg/Twist` (칸 6개 중 `linear.x`, `angular.z` 사용) |
+| 보내는 사람 / 받는 사람 | 노드 | `motor_pub` (PC) / `motor_sub` (RC카) |
+| 주소 | 토픽 | `/rc_car/cmd_vel` |
+| 보내기 / 도착 알림 | `publish()` / 콜백 | `mypub->publish()` / `cmd_callback()` |
+
+PC 코드와 RC카 코드에 **같은 타입과 같은 토픽**이 들어 있기 때문에 서로 통신할 수 있습니다. 그림에서 같은 색으로 칠한 부분이 양쪽에서 똑같아야 합니다.
+
+#### 전체 코드에서 통신 부분 찾아보기
+
+전체 코드 사진에서 **통신을 맡은 줄을 색으로 칠하고 번호를 붙였습니다.** 오른쪽 설명 칸의 번호와 맞춰 보면 됩니다.
 
 <details>
 <summary><b>📄 motor_pub.cpp 전체 코드 + 통신 부분 표시 (PC, 50줄) (펼치기)</b></summary>
@@ -356,18 +371,6 @@ ros2 topic info /rc_car/cmd_vel --no-daemon    # Publisher 1, Subscription 1
 
 </details>
 
-<details>
-<summary><b>🧭 한 장 요약: 통신에 중요한 코드 줄만 보기 (펼치기)</b></summary>
-
-<br>
-
-![한 장 요약](images/09_code_flow.png)
-
-- **전체 흐름**: `motor_pub`이 Twist를 `/rc_car/cmd_vel`에 발행 → Agent가 Wi-Fi(UDP)로 전달 → `motor_sub`가 콜백에서 값 읽기 → 모터 PWM
-- **pub**: include(Twist 타입) → 노드 → QoS → `create_publisher` → 값 채우기 → `publish()`
-- **sub**: include(같은 Twist 타입) → Wi-Fi로 Agent 연결 → 노드 → `subscription_init`(같은 타입·같은 토픽) → 콜백 등록 → 콜백에서 `linear.x` / `angular.z` 읽기
-
-</details>
 
 > ⚠️ 깃허브에 올린 `motor_sub.cpp`에서는 Wi-Fi 이름, 비밀번호, OTA 비밀번호를 `YOUR_...`로 바꿔 두었습니다.
 
@@ -443,7 +446,7 @@ ros2 topic info /rc_car/cmd_vel --no-daemon    # Publisher 1, Subscription 1
 │   ├── 08_code_motor_pub.png       motor_pub.cpp 전체 코드 (통신 부분 표시)
 │   ├── 08_code_motor_sub.png       motor_sub.cpp 전체 코드 (통신 부분 표시)
 │   ├── 08_code_cmakelists.png      CMakeLists.txt 전체 코드 (통신 설정 표시)
-│   └── 09_code_flow.png            한 장 요약 (통신에 중요한 코드 줄)
+│   └── 09_code_flow.png            PC와 RC카는 어떻게 대화하나 (통신 코드 4쌍)
 ├── media/                      ← 동작 영상 (소리 없는 GIF)
 │   └── forward.gif  backward.gif  left.gif  right.gif  stop.gif
 ├── scripts/
