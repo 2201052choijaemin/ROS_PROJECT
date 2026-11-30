@@ -295,15 +295,16 @@ ros2 topic info /rc_car/cmd_vel --no-daemon    # Publisher 1, Subscription 1
 위 그림들은 중요한 부분만 뽑은 것입니다. 실제 코드 전체는 아래를 펼치면 볼 수 있습니다.
 
 <details>
-<summary><b>🧭 코드 흐름 한눈에 보기: pub과 sub는 어떤 순서로 실행되나 (펼치기)</b></summary>
+<summary><b>🧭 코드 설명: 무엇을, 어떤 모양으로 주고받나 (펼치기)</b></summary>
 
 <br>
 
-![코드 흐름도](images/09_code_flow.png)
+![코드 설명](images/09_code_flow.png)
 
-- **motor_pub**: ROS 2 초기화 → 노드 생성 → QoS 설정 → Publisher 생성 → (반복) 키 입력 → Twist 채우기 → 발행
-- **motor_sub**: `setup()`에서 Wi-Fi 연결 → `loop()`에서 Agent를 찾으면 `create_entities()`로 초기화 → 노드 → Subscriber 생성 → 메시지가 오면 `cmd_callback()`이 바퀴를 돌림
-- 칸마다 붙은 **줄 번호**로 아래 전체 코드 사진에서 실제 코드를 찾아볼 수 있습니다.
+- **코드 흐름**: pub은 초기화 → 노드 → QoS → Publisher → 키 입력 후 발행, sub는 초기화 → 노드 → Subscriber → 받으면 콜백 → 모터 PWM 순서입니다.
+- **통신 약속**: 토픽 `/rc_car/cmd_vel`, 타입 `geometry_msgs/msg/Twist`, QoS Reliable입니다. 이 3개가 같아야 통신이 됩니다.
+- **Twist 모양**: int 하나가 아니라 **Vector3 2개**(linear, angular)이고, 실수 6개가 들어 있습니다. 이 프로젝트에서는 `linear.x`와 `angular.z`만 씁니다.
+- **CMakeLists.txt**: `find_package(geometry_msgs)`와 `ament_target_dependencies(... geometry_msgs)`가 있어야 코드에서 Twist를 쓸 수 있습니다.
 
 </details>
 
@@ -326,6 +327,21 @@ ros2 topic info /rc_car/cmd_vel --no-daemon    # Publisher 1, Subscription 1
 ![motor_sub.cpp 전체 코드](images/08_code_motor_sub.png)
 
 파일로 보기: [`src/rc_car/src/motor_sub.cpp`](src/rc_car/src/motor_sub.cpp)
+
+</details>
+
+<details>
+<summary><b>📄 CMakeLists.txt 전체 코드 (빌드 설정, 22줄) (펼치기)</b></summary>
+
+<br>
+
+![CMakeLists.txt 전체 코드](images/08_code_cmakelists.png)
+
+- 9–10줄 `find_package`: ROS 2 C++ 라이브러리(`rclcpp`)와 Twist 타입이 든 패키지(`geometry_msgs`)를 찾습니다.
+- 14–15줄: `motor_pub` 실행 파일을 만들고 두 패키지를 연결합니다.
+- `motor_sub`는 ESP32용이라 여기서 빌드하지 않고 arduino-cli로 빌드합니다.
+
+파일로 보기: [`src/rc_car/CMakeLists.txt`](src/rc_car/CMakeLists.txt)
 
 </details>
 
@@ -402,7 +418,8 @@ ros2 topic info /rc_car/cmd_vel --no-daemon    # Publisher 1, Subscription 1
 │   ├── 07_code_structure.png       코드 전체 지도
 │   ├── 08_code_motor_pub.png       motor_pub.cpp 전체 코드 사진
 │   ├── 08_code_motor_sub.png       motor_sub.cpp 전체 코드 사진
-│   └── 09_code_flow.png            코드 흐름도 (pub/sub 실행 순서)
+│   ├── 08_code_cmakelists.png      CMakeLists.txt 전체 코드 사진
+│   └── 09_code_flow.png            코드 설명 (통신: 토픽·Twist 타입·CMakeLists)
 ├── media/                      ← 동작 영상 (소리 없는 GIF)
 │   └── forward.gif  backward.gif  left.gif  right.gif  stop.gif
 ├── scripts/
