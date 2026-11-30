@@ -290,7 +290,12 @@ ros2 topic info /rc_car/cmd_vel --no-daemon    # Publisher 1, Subscription 1
 
 </details>
 
-### 6.4 PC와 RC카는 어떻게 대화하나 (통신 코드)
+<details>
+<summary><b>💬 PC와 RC카는 어떻게 대화하나: 통신 코드 4쌍 (펼치기)</b></summary>
+
+<br>
+
+![PC와 RC카는 어떻게 대화하나](images/09_code_flow.png)
 
 ROS 2 통신은 **택배**와 비슷합니다.
 
@@ -301,20 +306,9 @@ ROS 2 통신은 **택배**와 비슷합니다.
 | 주소 | 토픽 | `/rc_car/cmd_vel` |
 | 보내기 / 도착 알림 | `publish()` / 콜백 | `mypub->publish()` / `cmd_callback()` |
 
-PC 코드와 RC카 코드에 **같은 타입과 같은 토픽**이 들어 있기 때문에 서로 통신할 수 있습니다. 아래 그림에서 같은 색으로 칠한 부분이 양쪽에서 똑같아야 합니다.
-
-<details>
-<summary><b>💬 그림으로 보기: PC와 RC카는 어떻게 대화하나 (펼치기)</b></summary>
-
-<br>
-
-![PC와 RC카는 어떻게 대화하나](images/09_code_flow.png)
+PC 코드와 RC카 코드에 **같은 타입과 같은 토픽**이 들어 있기 때문에 서로 통신할 수 있습니다.
 
 </details>
-
-#### 전체 코드에서 통신 부분 찾아보기
-
-전체 코드 사진에서 **통신을 맡은 줄을 색으로 칠하고 번호를 붙였습니다.** 오른쪽 설명 칸의 번호와 맞춰 보면 됩니다.
 
 <details>
 <summary><b>📄 motor_pub.cpp 전체 코드 + 통신 부분 표시 (PC, 50줄) (펼치기)</b></summary>
