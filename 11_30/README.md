@@ -278,6 +278,32 @@ ros2 topic info /rc_car/cmd_vel --no-daemon    # Publisher 1, Subscription 1
 
 </details>
 
+### 6.4 전체 코드 보기
+
+위 그림들은 중요한 부분만 뽑은 것입니다. 실제 코드 전체는 아래를 펼치면 볼 수 있습니다.
+
+<details>
+<summary><b>📄 motor_pub.cpp 전체 코드 (PC, 50줄) (펼치기)</b></summary>
+
+<br>
+
+![motor_pub.cpp 전체 코드](images/08_code_motor_pub.png)
+
+파일로 보기: [`src/rc_car/src/motor_pub.cpp`](src/rc_car/src/motor_pub.cpp)
+
+</details>
+
+<details>
+<summary><b>📄 motor_sub.cpp 전체 코드 (RC카 보드, 163줄) (펼치기)</b></summary>
+
+<br>
+
+![motor_sub.cpp 전체 코드](images/08_code_motor_sub.png)
+
+파일로 보기: [`src/rc_car/src/motor_sub.cpp`](src/rc_car/src/motor_sub.cpp)
+
+</details>
+
 > ⚠️ 깃허브에 올린 `motor_sub.cpp`에서는 Wi-Fi 이름, 비밀번호, OTA 비밀번호를 `YOUR_...`로 바꿔 두었습니다.
 
 ---
@@ -348,7 +374,9 @@ ros2 topic info /rc_car/cmd_vel --no-daemon    # Publisher 1, Subscription 1
 │   ├── 04_pub_code.png             motor_pub 코드 그림
 │   ├── 05_sub_state.png            motor_sub 연결 관리 그림
 │   ├── 06_callback.png             motor_sub 명령 처리 그림
-│   └── 07_code_structure.png       코드 전체 지도
+│   ├── 07_code_structure.png       코드 전체 지도
+│   ├── 08_code_motor_pub.png       motor_pub.cpp 전체 코드 사진
+│   └── 08_code_motor_sub.png       motor_sub.cpp 전체 코드 사진
 ├── media/                      ← 동작 영상 (소리 없는 GIF)
 │   └── forward.gif  backward.gif  left.gif  right.gif  stop.gif
 ├── scripts/
