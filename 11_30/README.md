@@ -290,58 +290,81 @@ ros2 topic info /rc_car/cmd_vel --no-daemon    # Publisher 1, Subscription 1
 
 </details>
 
-### 6.4 전체 코드 보기
+### 6.4 전체 코드로 보는 통신 부분
 
-위 그림들은 중요한 부분만 뽑은 것입니다. 실제 코드 전체는 아래를 펼치면 볼 수 있습니다.
-
-<details>
-<summary><b>🧭 코드 설명: 무엇을, 어떤 모양으로 주고받나 (펼치기)</b></summary>
-
-<br>
-
-![코드 설명](images/09_code_flow.png)
-
-- **코드 흐름**: pub은 초기화 → 노드 → QoS → Publisher → 키 입력 후 발행, sub는 초기화 → 노드 → Subscriber → 받으면 콜백 → 모터 PWM 순서입니다.
-- **통신 약속**: 토픽 `/rc_car/cmd_vel`, 타입 `geometry_msgs/msg/Twist`, QoS Reliable입니다. 이 3개가 같아야 통신이 됩니다.
-- **Twist 모양**: int 하나가 아니라 **Vector3 2개**(linear, angular)이고, 실수 6개가 들어 있습니다. 이 프로젝트에서는 `linear.x`와 `angular.z`만 씁니다.
-- **CMakeLists.txt**: `find_package(geometry_msgs)`와 `ament_target_dependencies(... geometry_msgs)`가 있어야 코드에서 Twist를 쓸 수 있습니다.
-
-</details>
+전체 코드 사진에서 **통신을 맡은 줄을 색으로 칠하고 번호를 붙였습니다.** 오른쪽 설명 칸의 번호와 맞춰 보면 됩니다. 색이 없는 흐린 줄은 키 입력이나 모터 제어처럼 통신과 관계없는 부분입니다.
 
 <details>
-<summary><b>📄 motor_pub.cpp 전체 코드 (PC, 50줄) (펼치기)</b></summary>
+<summary><b>📄 motor_pub.cpp 전체 코드 + 통신 부분 표시 (PC, 50줄) (펼치기)</b></summary>
 
 <br>
 
 ![motor_pub.cpp 전체 코드](images/08_code_motor_pub.png)
+
+| 번호 | 줄 | 통신에서 하는 일 |
+|:---:|:---:|---|
+| ① | 4–5 | `rclcpp`(ROS 2 라이브러리)와 **Twist 타입**(`twist.hpp`) 가져오기 |
+| ② | 11–12 | ROS 2 시작, 노드 **motor_pub** 생성 |
+| ③ | 13 | QoS 설정 (최근 10개 보관) |
+| ④ | 14–15 | **Publisher 생성**: 토픽 `/rc_car/cmd_vel`, 타입 Twist |
+| ⑤ | 23, 35–38 | 보낼 Twist에 `linear.x` 또는 `angular.z` 채우기 |
+| ⑥ | 25, 44 | **`publish()`로 발행** |
+| ⑦ | 48 | ROS 2 종료 |
 
 파일로 보기: [`src/rc_car/src/motor_pub.cpp`](src/rc_car/src/motor_pub.cpp)
 
 </details>
 
 <details>
-<summary><b>📄 motor_sub.cpp 전체 코드 (RC카 보드, 163줄) (펼치기)</b></summary>
+<summary><b>📄 motor_sub.cpp 전체 코드 + 통신 부분 표시 (RC카 보드, 163줄) (펼치기)</b></summary>
 
 <br>
 
 ![motor_sub.cpp 전체 코드](images/08_code_motor_sub.png)
+
+| 번호 | 줄 | 통신에서 하는 일 |
+|:---:|:---:|---|
+| ① | 13–18 | micro-ROS 라이브러리(`rcl`, `rclc`)와 **같은 Twist 타입**(`twist.h`) 가져오기 |
+| ② | 22–25 | Wi-Fi와 Agent(PC) 주소, UDP 8888 |
+| ③ | 38–43 | 통신 객체 선언: support, node, subscription, executor, 받은 값을 담을 `cmd_msg` |
+| ④ | 73–76 | `cmd_callback()`: 도착한 데이터를 Twist로 읽어 `linear.x` / `angular.z` 사용 |
+| ⑤ | 88–98 | **노드 motor_sub + Subscriber 생성**, 메시지가 오면 콜백 실행하도록 등록 |
+| ⑥ | 100–107 | 연결이 끊기면 통신 객체 정리 |
+| ⑦ | 119 | **`set_microros_wifi_transports()`**: Wi-Fi로 Agent와 연결 |
+| ⑧ | 139–161 | ping으로 연결 관리, **`spin_some()`으로 새 메시지 확인** |
 
 파일로 보기: [`src/rc_car/src/motor_sub.cpp`](src/rc_car/src/motor_sub.cpp)
 
 </details>
 
 <details>
-<summary><b>📄 CMakeLists.txt 전체 코드 (빌드 설정, 22줄) (펼치기)</b></summary>
+<summary><b>📄 CMakeLists.txt 전체 코드 + 통신에 필요한 설정 (22줄) (펼치기)</b></summary>
 
 <br>
 
 ![CMakeLists.txt 전체 코드](images/08_code_cmakelists.png)
 
-- 9–10줄 `find_package`: ROS 2 C++ 라이브러리(`rclcpp`)와 Twist 타입이 든 패키지(`geometry_msgs`)를 찾습니다.
-- 14–15줄: `motor_pub` 실행 파일을 만들고 두 패키지를 연결합니다.
-- `motor_sub`는 ESP32용이라 여기서 빌드하지 않고 arduino-cli로 빌드합니다.
+| 번호 | 줄 | 하는 일 |
+|:---:|:---:|---|
+| ① | 9–10 | `rclcpp`와 **`geometry_msgs`**(Twist 타입이 든 패키지) 찾기 |
+| ② | 14–15 | `motor_pub` 실행 파일을 만들고 두 패키지 연결 → 코드에서 `twist.hpp`를 쓸 수 있음 |
+| ③ | 17–20 | `ros2 run rc_car motor_pub`으로 실행할 수 있게 설치 |
+
+`motor_sub`는 ESP32용이라 여기서 빌드하지 않고 arduino-cli로 빌드합니다.
 
 파일로 보기: [`src/rc_car/CMakeLists.txt`](src/rc_car/CMakeLists.txt)
+
+</details>
+
+<details>
+<summary><b>🧭 한 장 요약: 무엇을, 어떤 모양으로 주고받나 (펼치기)</b></summary>
+
+<br>
+
+![코드 설명](images/09_code_flow.png)
+
+- **통신 약속**: 토픽 `/rc_car/cmd_vel`, 타입 `geometry_msgs/msg/Twist`, QoS Reliable입니다. 이 3개가 같아야 통신이 됩니다.
+- **Twist 모양**: int 하나가 아니라 **Vector3 2개**(linear, angular)이고, 실수 6개가 들어 있습니다. 이 프로젝트에서는 `linear.x`와 `angular.z`만 씁니다.
 
 </details>
 
@@ -416,10 +439,10 @@ ros2 topic info /rc_car/cmd_vel --no-daemon    # Publisher 1, Subscription 1
 │   ├── 05_sub_state.png            motor_sub 연결 관리 그림
 │   ├── 06_callback.png             motor_sub 명령 처리 그림
 │   ├── 07_code_structure.png       코드 전체 지도
-│   ├── 08_code_motor_pub.png       motor_pub.cpp 전체 코드 사진
-│   ├── 08_code_motor_sub.png       motor_sub.cpp 전체 코드 사진
-│   ├── 08_code_cmakelists.png      CMakeLists.txt 전체 코드 사진
-│   └── 09_code_flow.png            코드 설명 (통신: 토픽·Twist 타입·CMakeLists)
+│   ├── 08_code_motor_pub.png       motor_pub.cpp 전체 코드 (통신 부분 표시)
+│   ├── 08_code_motor_sub.png       motor_sub.cpp 전체 코드 (통신 부분 표시)
+│   ├── 08_code_cmakelists.png      CMakeLists.txt 전체 코드 (통신 설정 표시)
+│   └── 09_code_flow.png            한 장 요약 (토픽·Twist 타입·CMakeLists)
 ├── media/                      ← 동작 영상 (소리 없는 GIF)
 │   └── forward.gif  backward.gif  left.gif  right.gif  stop.gif
 ├── scripts/
