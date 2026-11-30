@@ -357,14 +357,15 @@ ros2 topic info /rc_car/cmd_vel --no-daemon    # Publisher 1, Subscription 1
 </details>
 
 <details>
-<summary><b>🧭 한 장 요약: 무엇을, 어떤 모양으로 주고받나 (펼치기)</b></summary>
+<summary><b>🧭 한 장 요약: 통신에 중요한 코드 줄만 보기 (펼치기)</b></summary>
 
 <br>
 
-![코드 설명](images/09_code_flow.png)
+![한 장 요약](images/09_code_flow.png)
 
-- **통신 약속**: 토픽 `/rc_car/cmd_vel`, 타입 `geometry_msgs/msg/Twist`, QoS Reliable입니다. 이 3개가 같아야 통신이 됩니다.
-- **Twist 모양**: int 하나가 아니라 **Vector3 2개**(linear, angular)이고, 실수 6개가 들어 있습니다. 이 프로젝트에서는 `linear.x`와 `angular.z`만 씁니다.
+- **전체 흐름**: `motor_pub`이 Twist를 `/rc_car/cmd_vel`에 발행 → Agent가 Wi-Fi(UDP)로 전달 → `motor_sub`가 콜백에서 값 읽기 → 모터 PWM
+- **pub**: include(Twist 타입) → 노드 → QoS → `create_publisher` → 값 채우기 → `publish()`
+- **sub**: include(같은 Twist 타입) → Wi-Fi로 Agent 연결 → 노드 → `subscription_init`(같은 타입·같은 토픽) → 콜백 등록 → 콜백에서 `linear.x` / `angular.z` 읽기
 
 </details>
 
@@ -442,7 +443,7 @@ ros2 topic info /rc_car/cmd_vel --no-daemon    # Publisher 1, Subscription 1
 │   ├── 08_code_motor_pub.png       motor_pub.cpp 전체 코드 (통신 부분 표시)
 │   ├── 08_code_motor_sub.png       motor_sub.cpp 전체 코드 (통신 부분 표시)
 │   ├── 08_code_cmakelists.png      CMakeLists.txt 전체 코드 (통신 설정 표시)
-│   └── 09_code_flow.png            한 장 요약 (토픽·Twist 타입·CMakeLists)
+│   └── 09_code_flow.png            한 장 요약 (통신에 중요한 코드 줄)
 ├── media/                      ← 동작 영상 (소리 없는 GIF)
 │   └── forward.gif  backward.gif  left.gif  right.gif  stop.gif
 ├── scripts/
