@@ -24,8 +24,8 @@ char agent_ip[] = "192.168.0.188";   // WSL(=Windows PC) IP. 바뀌면 여기 �
 const uint16_t AGENT_PORT = 8888;
 
 // ===== 카메라 설정 =====
-const framesize_t FRAME_SIZE = FRAMESIZE_SVGA;  // 800x600. 측정 fps(q10, 라이브러리 재빌드 후 11/26): VGA 19 / SVGA 19 / XGA 12~14 / HD 7 / SXGA 7 / UXGA(최대) 4~5
-const int JPEG_QUALITY = 10;                    // 0~63, 작을수록 선명+느림. (VGA 측정, 재빌드 전: q15 11 / q10 10.4 / q8 9.1 / q6 7.4 / q4 5.9 fps)
+const framesize_t FRAME_SIZE = FRAMESIZE_SVGA;  // 800x600 (측정: 약 16 fps)
+const int JPEG_QUALITY = 10;                    // 0~63, 작을수록 선명하지만 느려짐
 
 // AI Thinker ESP32-CAM 카메라 핀
 #define PWDN_GPIO_NUM  32

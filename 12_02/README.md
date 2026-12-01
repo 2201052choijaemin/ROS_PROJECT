@@ -51,7 +51,9 @@
 
 ## 2. LED 밝기 조절 (간단히)
 
-![LED 흐름](images/01_led_flow.png)
+![LED 통신 블럭도](media/led_block.gif)
+
+**그림 읽는 법**: 왼쪽(PC)에서 오른쪽(LED)으로 따라가면 됩니다. 마지막 ⑦ 칸은 **실제 LED 영상**입니다.
 
 - 구조는 **모터와 똑같습니다.** 다른 점은 메시지가 Twist(실수 6개)가 아니라 **Int32(정수 1개)**라는 것뿐입니다.
 - 키 `o`(켜기), `x`(끄기), `+`/`−`(밝기 1~10단계)를 누르면 **단계 숫자**를 보내고, RC카는 **숫자 × 25.5**를 PWM 세기로 씁니다.
@@ -203,9 +205,9 @@ ros2 topic echo /rc_car/led --no-daemon                  # 키를 누를 때마�
 
 ### 3.1 사진 한 장이 화면까지 가는 길
 
-![실시간 화면 흐름](images/04_cam_flow.png)
+![실시간 화면 통신 블럭도](media/camera_block.gif)
 
-**그림 읽는 법**: 이번에는 **왼쪽(RC카)에서 오른쪽(PC)으로** 데이터가 흐릅니다. 모터·LED와 **반대 방향**입니다.
+**그림 읽는 법**: 이번에는 **왼쪽(RC카)에서 오른쪽(PC)으로** 데이터가 흐릅니다. 모터·LED와 **반대 방향**입니다. 마지막 ⑥ 칸은 **실제 실시간 화면 영상**입니다.
 
 | 번호 | 위치 | 하는 일 |
 |---|---|---|
@@ -220,6 +222,15 @@ ros2 topic echo /rc_car/led --no-daemon                  # 키를 누를 때마�
 - **압축(JPEG)이 중요합니다.** 압축하지 않은 800×600 사진은 1장에 약 **1.4MB**라서 Wi-Fi로 1초에 16장을 보낼 수 없습니다. JPEG로 약 **30KB**(약 50배 작음)가 되기 때문에 실시간 전송이 가능합니다. 그래서 메시지 타입도 `Image`가 아니라 **`CompressedImage`**를 썼습니다.
 - **Reliable(신뢰성) 방식**이라 조각 하나가 빠지면 **다시 보냅니다.** 그래서 화면에 깨진 사진이 나오지 않습니다.
 - 처음에는 micro-ROS 기본 설정 때문에 속도가 느렸고, 라이브러리를 다시 빌드해서 해결했습니다 ([5장](#5-문제점과-해결-과정) 1번).
+
+<details>
+<summary><b>한 장으로 보기: 사진 모양 변화 + 압축하는 이유 + 실제 속도 (펼치기)</b></summary>
+
+<br>
+
+![실시간 화면 흐름 한 장 요약](images/04_cam_flow.png)
+
+</details>
 
 ### 3.2 직접 실행한 화면
 
@@ -308,7 +319,11 @@ RC카 코드와 PC 코드에 **같은 타입과 같은 토픽**이 들어 있기
 
 <br>
 
-![camera_pub.cpp 전체 코드](images/08_code_camera_pub.png)
+![camera_pub.cpp 전체 코드 1/2](images/08_code_camera_pub_1.png)
+
+![camera_pub.cpp 전체 코드 2/2](images/08_code_camera_pub_2.png)
+
+> 코드가 길어서 사진을 **두 장(1~101줄, 102~176줄)**으로 나눴습니다.
 
 | 번호 | 줄 | 통신에서 하는 일 |
 |:---:|:---:|---|
@@ -426,21 +441,22 @@ RC카 코드와 PC 코드에 **같은 타입과 같은 토픽**이 들어 있기
 ├── README.md                   ← 이 문서
 ├── images/                     ← 설명 그림
 │   ├── 00_overview.png             무엇을 만들었나 (LED + 실시간 화면)
-│   ├── 01_led_flow.png             LED: 키 하나가 불빛이 되기까지
 │   ├── 02_led_screens.png          LED: 직접 실행한 화면
 │   ├── 03_code_led_pub.png         led_pub.cpp 전체 코드 (통신 부분 표시)
 │   ├── 03_code_led_sub.png         led_sub.cpp 전체 코드 (통신 부분 표시)
 │   ├── 03_code_cmake_led.png       CMakeLists.txt (LED 설정 표시)
-│   ├── 04_cam_flow.png             사진 한 장이 화면까지 가는 길
+│   ├── 04_cam_flow.png             사진 한 장이 화면까지 가는 길 (한 장 요약)
 │   ├── 05_cam_screens.png          실시간 화면: 직접 실행한 화면
 │   ├── 06_cam_code.png             실시간 화면 코드 쉽게 보기
 │   ├── 07_cam_talk.png             RC카와 PC는 어떻게 대화하나 (코드 4쌍)
-│   ├── 08_code_camera_pub.png      camera_pub.cpp 전체 코드 (통신 부분 표시)
+│   ├── 08_code_camera_pub_1.png    camera_pub.cpp 전체 코드 1~101줄 (통신 부분 표시)
+│   ├── 08_code_camera_pub_2.png    camera_pub.cpp 전체 코드 102~176줄
 │   ├── 08_code_camera_sub.png      camera_sub.cpp 전체 코드 (통신 부분 표시)
 │   └── 08_code_cmake_camera.png    CMakeLists.txt (카메라 설정 표시)
 ├── media/                      ← 동작 영상 (소리 없는 GIF)
 │   ├── camera_live.gif  camera_log.gif
-│   └── led_functions.gif (LED 4가지 기능을 한 영상으로)
+│   ├── led_functions.gif (LED 4가지 기능을 한 영상으로)
+│   └── led_block.gif  camera_block.gif (통신 블럭도 + 마지막 칸에 실제 영상)
 ├── scripts/
 │   └── start_agent.sh          ← micro-ROS Agent 실행
 └── src/rc_car/                 ← ROS 2 패키지 (LED + 카메라 부분)
