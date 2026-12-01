@@ -2,7 +2,7 @@
 
 <table align="center">
 <tr>
-<td align="center"><b>💡 LED 켜기 · 끄기 · 밝기 조절</b><br><img src="media/led_play.gif" width="320" alt="LED 밝기 조절"></td>
+<td align="center"><b>💡 LED: 켜기 · 끄기 · 밝기 올리기 · 밝기 내리기</b><br><img src="media/led_functions.gif" width="340" alt="LED 켜기, 끄기, 밝기 올리기, 밝기 내리기"></td>
 <td align="center"><b>📷 실시간 카메라 화면</b><br><img src="media/camera_live.gif" width="400" alt="실시간 카메라 화면"></td>
 </tr>
 </table>
@@ -57,13 +57,20 @@
 - 키 `o`(켜기), `x`(끄기), `+`/`−`(밝기 1~10단계)를 누르면 **단계 숫자**를 보내고, RC카는 **숫자 × 25.5**를 PWM 세기로 씁니다.
 - Agent와 연결이 끊기면 RC카가 **LED를 스스로 끕니다.**
 
-**실제 동작** (위 그림의 키를 누르면 실제로 이렇게 바뀝니다)
+**LED 기능은 4가지입니다**
 
-| 💡 켜기 | ⚫ 끄기 | 🔆 밝기 올리기 | 🔅 밝기 내리기 |
-|:---:|:---:|:---:|:---:|
-| `o` → `data: 1` | `x` → `data: 0` | `+` → `data: 2, 3 …` | `−` → `data: … 2, 1` |
-| <img src="media/led_o.gif" width="200"> | <img src="media/led_x.gif" width="200"> | <img src="media/led_plus.gif" width="200"> | <img src="media/led_minus.gif" width="200"> |
-| 1단계(PWM 25)로 켜짐 | 바로 꺼짐 | 한 번 누를 때마다 한 단계씩 밝아짐 | 한 번 누를 때마다 한 단계씩 어두워짐 |
+| 기능 | 키 | 보내는 값 (`data`) | RC카에서 일어나는 일 |
+|---|:---:|---|---|
+| 💡 **켜기** | `o` | 지금 단계 (처음 1) | 그 단계 밝기로 켜짐 (1단계 = PWM 25) |
+| ⚫ **끄기** | `x` | 0 | 바로 꺼짐 |
+| 🔆 **밝기 올리기** | `+` | 한 단계 위 (최대 10) | 한 번 누를 때마다 한 단계씩 밝아짐 |
+| 🔅 **밝기 내리기** | `−` | 한 단계 아래 (최소 1) | 한 번 누를 때마다 한 단계씩 어두워짐 |
+
+**실제 동작** (한 영상에 4가지 기능이 순서대로 나옵니다. 위 막대는 누른 키, 아래 막대는 지금 쓰는 기능)
+
+<p align="center"><img src="media/led_functions.gif" width="400" alt="LED 켜기, 끄기, 밝기 올리기, 밝기 내리기"></p>
+
+켜기 → 끄기 → 다시 켜기 → 밝기 올리기(2번) → 밝기 내리기(2번) → 끄기 순서입니다.
 
 > 휴대폰 카메라가 밝기를 자동으로 맞추기 때문에, 영상에서는 실제 눈으로 볼 때보다 밝기 차이가 작게 보입니다.
 
@@ -370,7 +377,7 @@ RC카 코드와 PC 코드에 **같은 타입과 같은 토픽**이 들어 있기
 | 기능 | 결과 | 확인 방법 |
 |---|---|---|
 | LED 노드가 ROS 2에 접속 | ✅ | Agent 화면 `subscriber created`, `ros2 node list`에 `/led_sub` (2장 ②③) |
-| LED 켜기·끄기·밝기 10단계 | ✅ | `ros2 topic echo`에 `data: 1`, `data: 0` (2장 ④), 2장의 영상 4개, PWM 25~255 |
+| LED 켜기·끄기·밝기 10단계 | ✅ | `ros2 topic echo`에 `data: 1`, `data: 0` (2장 ④), 2장의 영상, PWM 25~255 |
 | 카메라 노드가 ROS 2에 접속 (발행자) | ✅ | Agent 화면 `publisher created`, `ros2 node list`에 `/camera_pub` (3.2 ②③) |
 | 사진 발행과 수신 | ✅ | `Publisher count 1 / Subscription count 1` (3.2 ③) |
 | 실시간 화면 800×600 | ✅ | camera_sub 창과 기록 (3.2 ④, GIF) |
@@ -433,7 +440,7 @@ RC카 코드와 PC 코드에 **같은 타입과 같은 토픽**이 들어 있기
 │   └── 08_code_cmake_camera.png    CMakeLists.txt (카메라 설정 표시)
 ├── media/                      ← 동작 영상 (소리 없는 GIF)
 │   ├── camera_live.gif  camera_log.gif
-│   └── led_play.gif  led_o.gif  led_x.gif  led_plus.gif  led_minus.gif
+│   └── led_functions.gif (LED 4가지 기능을 한 영상으로)
 ├── scripts/
 │   └── start_agent.sh          ← micro-ROS Agent 실행
 └── src/rc_car/                 ← ROS 2 패키지 (LED + 카메라 부분)
