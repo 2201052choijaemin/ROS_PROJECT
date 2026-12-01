@@ -62,7 +62,7 @@
 | 💡 켜기 | ⚫ 끄기 | 🔆 밝기 올리기 | 🔅 밝기 내리기 |
 |:---:|:---:|:---:|:---:|
 | `o` → `data: 1` | `x` → `data: 0` | `+` → `data: 2, 3 …` | `−` → `data: … 2, 1` |
-| <img src="media/led_key_o.gif" width="200"> | <img src="media/led_key_x.gif" width="200"> | <img src="media/led_key_plus.gif" width="200"> | <img src="media/led_key_minus.gif" width="200"> |
+| <img src="media/led_o.gif" width="200"> | <img src="media/led_x.gif" width="200"> | <img src="media/led_plus.gif" width="200"> | <img src="media/led_minus.gif" width="200"> |
 | 1단계(PWM 25)로 켜짐 | 바로 꺼짐 | 한 번 누를 때마다 한 단계씩 밝아짐 | 한 번 누를 때마다 한 단계씩 어두워짐 |
 
 > 휴대폰 카메라가 밝기를 자동으로 맞추기 때문에, 영상에서는 실제 눈으로 볼 때보다 밝기 차이가 작게 보입니다.
@@ -433,7 +433,7 @@ RC카 코드와 PC 코드에 **같은 타입과 같은 토픽**이 들어 있기
 │   └── 08_code_cmake_camera.png    CMakeLists.txt (카메라 설정 표시)
 ├── media/                      ← 동작 영상 (소리 없는 GIF)
 │   ├── camera_live.gif  camera_log.gif
-│   └── led_play.gif  led_key_o.gif  led_key_x.gif  led_key_plus.gif  led_key_minus.gif
+│   └── led_play.gif  led_o.gif  led_x.gif  led_plus.gif  led_minus.gif
 ├── scripts/
 │   └── start_agent.sh          ← micro-ROS Agent 실행
 └── src/rc_car/                 ← ROS 2 패키지 (LED + 카메라 부분)
