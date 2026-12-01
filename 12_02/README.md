@@ -1,8 +1,11 @@
 # 구현 2 (12/02): LED 밝기 조절 + 실시간 카메라 화면 (ROS 2 + micro-ROS)
 
-<p align="center">
-  <img src="media/camera_live.gif" width="440" alt="실시간 카메라 화면">
-</p>
+<table align="center">
+<tr>
+<td align="center"><b>📷 실시간 카메라 화면</b><br><img src="media/camera_live.gif" width="400" alt="실시간 카메라 화면"></td>
+<td align="center"><b>💡 LED 켜기 · 끄기 · 밝기 조절</b><br><img src="media/led_all.gif" width="320" alt="LED 밝기 조절"></td>
+</tr>
+</table>
 
 > **한 문장 소개**: RC카의 카메라가 찍은 사진을 **ROS 2 토픽**으로 PC에 계속 보내서, PC 창에 **실시간 화면**(1초에 약 16장)으로 띄웁니다. 같은 방식으로 PC에서 RC카의 **LED 밝기**도 조절합니다.
 >
@@ -53,6 +56,16 @@
 - 구조는 **모터와 똑같습니다.** 다른 점은 메시지가 Twist(실수 6개)가 아니라 **Int32(정수 1개)**라는 것뿐입니다.
 - 키 `o`(켜기), `x`(끄기), `+`/`−`(밝기 1~10단계)를 누르면 **단계 숫자**를 보내고, RC카는 **숫자 × 25.5**를 PWM 세기로 씁니다.
 - Agent와 연결이 끊기면 RC카가 **LED를 스스로 끕니다.**
+
+**실제 동작** (위 그림의 키를 누르면 실제로 이렇게 바뀝니다)
+
+| 💡 켜기 | ⚫ 끄기 | 🔆 밝기 올리기 | 🔅 밝기 내리기 |
+|:---:|:---:|:---:|:---:|
+| `o` → `data: 1` | `x` → `data: 0` | `+` → `data: 2, 3 …` | `−` → `data: … 2, 1` |
+| <img src="media/led_on.gif" width="200"> | <img src="media/led_off.gif" width="200"> | <img src="media/led_up.gif" width="200"> | <img src="media/led_down.gif" width="200"> |
+| 1단계(PWM 25)로 켜짐 | 바로 꺼짐 | 한 번 누를 때마다 한 단계씩 밝아짐 | 한 번 누를 때마다 한 단계씩 어두워짐 |
+
+> 휴대폰 카메라가 밝기를 자동으로 맞추기 때문에, 영상에서는 실제 눈으로 볼 때보다 밝기 차이가 작게 보입니다.
 
 **직접 실행한 화면**
 
@@ -357,7 +370,7 @@ RC카 코드와 PC 코드에 **같은 타입과 같은 토픽**이 들어 있기
 | 기능 | 결과 | 확인 방법 |
 |---|---|---|
 | LED 노드가 ROS 2에 접속 | ✅ | Agent 화면 `subscriber created`, `ros2 node list`에 `/led_sub` (2장 ②③) |
-| LED 켜기·끄기·밝기 10단계 | ✅ | `ros2 topic echo`에 `data: 1`, `data: 0` (2장 ④), PWM 25~255 |
+| LED 켜기·끄기·밝기 10단계 | ✅ | `ros2 topic echo`에 `data: 1`, `data: 0` (2장 ④), 2장의 영상 4개, PWM 25~255 |
 | 카메라 노드가 ROS 2에 접속 (발행자) | ✅ | Agent 화면 `publisher created`, `ros2 node list`에 `/camera_pub` (3.2 ②③) |
 | 사진 발행과 수신 | ✅ | `Publisher count 1 / Subscription count 1` (3.2 ③) |
 | 실시간 화면 800×600 | ✅ | camera_sub 창과 기록 (3.2 ④, GIF) |
@@ -419,7 +432,8 @@ RC카 코드와 PC 코드에 **같은 타입과 같은 토픽**이 들어 있기
 │   ├── 08_code_camera_sub.png      camera_sub.cpp 전체 코드 (통신 부분 표시)
 │   └── 08_code_cmake_camera.png    CMakeLists.txt (카메라 설정 표시)
 ├── media/                      ← 동작 영상 (소리 없는 GIF)
-│   └── camera_live.gif  camera_log.gif
+│   ├── camera_live.gif  camera_log.gif
+│   └── led_all.gif  led_on.gif  led_off.gif  led_up.gif  led_down.gif
 ├── scripts/
 │   └── start_agent.sh          ← micro-ROS Agent 실행
 └── src/rc_car/                 ← ROS 2 패키지 (LED + 카메라 부분)
