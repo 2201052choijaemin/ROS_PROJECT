@@ -2,8 +2,8 @@
 
 <table align="center">
 <tr>
-<td align="center"><b>📷 실시간 카메라 화면</b><br><img src="media/camera_live.gif" width="400" alt="실시간 카메라 화면"></td>
 <td align="center"><b>💡 LED 켜기 · 끄기 · 밝기 조절</b><br><img src="media/led_all.gif" width="320" alt="LED 밝기 조절"></td>
+<td align="center"><b>📷 실시간 카메라 화면</b><br><img src="media/camera_live.gif" width="400" alt="실시간 카메라 화면"></td>
 </tr>
 </table>
 
