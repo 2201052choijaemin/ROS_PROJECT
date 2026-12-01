@@ -2,7 +2,7 @@
 
 <table align="center">
 <tr>
-<td align="center"><b>💡 LED 켜기 · 끄기 · 밝기 조절</b><br><img src="media/led_demo.gif" width="320" alt="LED 밝기 조절"></td>
+<td align="center"><b>💡 LED 켜기 · 끄기 · 밝기 조절</b><br><img src="media/led_play.gif" width="320" alt="LED 밝기 조절"></td>
 <td align="center"><b>📷 실시간 카메라 화면</b><br><img src="media/camera_live.gif" width="400" alt="실시간 카메라 화면"></td>
 </tr>
 </table>
@@ -62,7 +62,7 @@
 | 💡 켜기 | ⚫ 끄기 | 🔆 밝기 올리기 | 🔅 밝기 내리기 |
 |:---:|:---:|:---:|:---:|
 | `o` → `data: 1` | `x` → `data: 0` | `+` → `data: 2, 3 …` | `−` → `data: … 2, 1` |
-| <img src="media/led_turn_on.gif" width="200"> | <img src="media/led_turn_off.gif" width="200"> | <img src="media/led_brighter.gif" width="200"> | <img src="media/led_dimmer.gif" width="200"> |
+| <img src="media/led_key_o.gif" width="200"> | <img src="media/led_key_x.gif" width="200"> | <img src="media/led_key_plus.gif" width="200"> | <img src="media/led_key_minus.gif" width="200"> |
 | 1단계(PWM 25)로 켜짐 | 바로 꺼짐 | 한 번 누를 때마다 한 단계씩 밝아짐 | 한 번 누를 때마다 한 단계씩 어두워짐 |
 
 > 휴대폰 카메라가 밝기를 자동으로 맞추기 때문에, 영상에서는 실제 눈으로 볼 때보다 밝기 차이가 작게 보입니다.
@@ -433,7 +433,7 @@ RC카 코드와 PC 코드에 **같은 타입과 같은 토픽**이 들어 있기
 │   └── 08_code_cmake_camera.png    CMakeLists.txt (카메라 설정 표시)
 ├── media/                      ← 동작 영상 (소리 없는 GIF)
 │   ├── camera_live.gif  camera_log.gif
-│   └── led_demo.gif  led_turn_on.gif  led_turn_off.gif  led_brighter.gif  led_dimmer.gif
+│   └── led_play.gif  led_key_o.gif  led_key_x.gif  led_key_plus.gif  led_key_minus.gif
 ├── scripts/
 │   └── start_agent.sh          ← micro-ROS Agent 실행
 └── src/rc_car/                 ← ROS 2 패키지 (LED + 카메라 부분)
