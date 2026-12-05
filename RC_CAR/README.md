@@ -51,19 +51,16 @@ PC와 RC카는 Wi-Fi로 연결되고, 둘 다 **ROS 2 노드**로 동작해서 *
 <p align="center"><img src="images/01_kit_parts.png" width="70%"></p>
 <p align="center"><sub>키트 구성품 (출처: 아이씨뱅큐 「ESP32 카메라 RC카」)</sub></p>
 
-<table>
-<tr><th>부품</th><th>개수</th><th>역할</th><th>설명</th></tr>
-<tr><td align="center"><b>ESP32-CAM 개발보드</b><br><img src="images/parts/esp32cam.png" width="110"></td><td align="center">1</td><td><b>RC카의 두뇌</b></td><td>PC에서 온 명령을 받아 모터 · LED를 움직이고, 카메라로 찍은 사진을 Wi-Fi로 PC에 보낸다<br><b>사양</b> : 240MHz · 메모리 520KB · Wi-Fi 2.4GHz · 카메라 OV3660 (300만 화소)</td></tr>
-<tr><td align="center"><b>ESP32-CAM 확장보드</b><br><img src="images/parts/shield.png" width="110"></td><td align="center">1</td><td><b>PC ↔ ESP32 중계 (브릿지)</b></td><td>PC의 USB 신호를 ESP32가 알아듣는 신호(시리얼)로 바꿔 <b>코드를 넣어 주고</b>, ESP32의 출력은 다시 PC로 보낸다. 업로드 버튼(IO0) · 리셋 버튼(RST)이 있다<br>우리 차에서는 ESP32-CAM을 꽂아 세우는 받침대로도 쓰고, 점퍼선을 이 보드의 핀에 꽂는다</td></tr>
-<tr><td align="center"><b>L298N 모터 드라이버</b><br><img src="images/parts/l298n.png" width="110"></td><td align="center">1</td><td><b>모터에 힘을 주는 장치</b></td><td>ESP32의 약한 신호를 받아 배터리 전기로 모터를 돌린다 (모터 2개 · 최대 2A)</td></tr>
-<tr><td align="center"><b>DC 모터</b><br><img src="images/parts/motor.png" width="110"></td><td align="center">2</td><td><b>바퀴를 돌리는 힘</b></td><td>기어 달린 모터. 왼쪽 · 오른쪽을 따로 돌려 방향을 바꾼다</td></tr>
-<tr><td align="center"><b>바퀴</b><br><img src="images/parts/wheel.png" width="110"></td><td align="center">2</td><td><b>차를 굴러가게 함</b></td><td>모터 축에 끼우는 고무 바퀴</td></tr>
-<tr><td align="center"><b>배터리 홀더</b><br><img src="images/parts/battery.png" width="110"></td><td align="center">1</td><td><b>전원</b></td><td>18650 배터리 2개 (7.4V). 모터와 ESP32에 전기를 준다</td></tr>
-<tr><td align="center"><b>안테나</b><br><img src="images/parts/antenna.png" width="45"></td><td align="center">1</td><td><b>Wi-Fi 신호 강화</b></td><td>2.4GHz Wi-Fi 신호를 더 잘 잡아 영상이 끊기지 않게 한다</td></tr>
-<tr><td align="center"><b>범용 휠</b><br><img src="images/parts/caster.png" width="110"></td><td align="center">1</td><td><b>앞쪽 보조 바퀴</b></td><td>쇠구슬이라 어느 방향으로든 굴러간다</td></tr>
-<tr><td align="center"><b>아크릴 보드</b><br><img src="images/parts/acrylic.png" width="110"></td><td align="center">2</td><td><b>차체 (몸통)</b></td><td>부품을 나사로 고정하는 판</td></tr>
-<tr><td align="center"><b>기둥 · 나사 · 점퍼선</b></td><td align="center">—</td><td><b>조립 · 배선</b></td><td>부품을 고정하고 전선으로 연결</td></tr>
-</table>
+<p align="center"><img src="images/00_parts_block.png" width="100%"></p>
+
+| 부품 | 설명 |
+|---|---|
+| **ESP32-CAM 개발보드** | RC카의 두뇌. PC에서 온 명령으로 모터 · LED를 움직이고, 카메라로 찍은 사진을 Wi-Fi로 PC에 보낸다<br>사양 : 240MHz · 메모리 520KB · Wi-Fi 2.4GHz · 카메라 OV3660 (300만 화소) |
+| **ESP32-CAM 확장보드** | PC ↔ ESP32 중계. PC의 USB 신호를 ESP32가 알아듣는 신호(시리얼)로 바꿔 코드를 넣어 준다. 차에서는 ESP32-CAM을 꽂아 세우는 받침대 + 점퍼선을 꽂는 자리 |
+| **L298N 모터 드라이버** | ESP32의 약한 신호를 받아 배터리 전기로 모터를 돌린다. ESP32에도 5V 전원을 준다 |
+| **DC 모터** | 왼쪽 · 오른쪽 바퀴를 따로 돌려서 앞 · 뒤 · 좌 · 우로 움직인다 |
+| **배터리 홀더** | 18650 배터리 2개 (7.4V). RC카 전체의 전원 |
+| **안테나** | Wi-Fi 신호를 더 잘 잡아서 영상이 끊기지 않게 한다 |
 
 <details>
 <summary><b>📷 실제로 조립한 RC카 보기</b></summary>
