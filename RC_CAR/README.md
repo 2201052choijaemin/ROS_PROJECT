@@ -212,9 +212,7 @@ RC카 앞에 달린 카메라가 찍은 장면을 **PC 창에 실시간으로** 
 
 모터 → LED → 카메라 실시간 화면을 차례로 실행한 영상입니다 (52초, 소리 없음).
 
-https://github.com/2201052choijaemin/ROS_PROJECT/raw/main/RC_CAR/media/full_demo.mp4
-
-<!-- ▲ 위 링크 줄을 지우고, GitHub 웹 편집기에서 media/full_demo.mp4 (Desktop\12_07_GIF\full_demo_1280.mp4) 를 이 자리에 끌어다 놓으면 README 안에서 바로 재생됩니다 -->
+https://github.com/user-attachments/assets/a8bcaeb4-0690-4373-89fd-e8d65dec5532
 
 ---
 
