@@ -25,7 +25,10 @@
 **PC 키보드로 RC카를 조종하고, RC카 카메라 화면을 PC에서 실시간으로 보는 프로젝트**입니다.
 PC와 RC카는 Wi-Fi로 연결되고, 둘 다 **ROS 2 노드**로 동작해서 **토픽**으로 메시지를 주고받습니다.
 
-<p align="center"><img src="media/overview.gif" width="100%"></p>
+| 🚗 모터 | 💡 LED | 📷 실시간 화면 |
+|:---:|:---:|:---:|
+| <img src="media/motor_functions.gif" width="100%"> | <img src="media/led_functions.gif" width="100%"> | <img src="media/camera_live.gif" width="100%"> |
+| 이동 `f` `b` `l` `r` `s`<br>속도 `m 숫자` | 켜기 `o` · 끄기 `x`<br>밝기 `L 숫자` | 자동으로 PC 창에 표시<br>1초에 10장 |
 
 | 할 수 있는 것 | 어떻게 |
 |---|---|
