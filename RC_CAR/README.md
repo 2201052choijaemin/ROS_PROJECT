@@ -52,13 +52,13 @@ PC와 RC카는 Wi-Fi로 연결되고, 둘 다 **ROS 2 노드**로 동작해서 *
 <p align="center"><sub>키트 구성품 (출처: 아이씨뱅큐 「ESP32 카메라 RC카」)</sub></p>
 
 <table>
-<tr><th>부품</th><th>설명</th></tr>
-<tr><td align="center"><b>ESP32-CAM 개발보드</b><br><img src="images/parts/esp32cam.png" width="110"></td><td>RC카의 두뇌. PC에서 온 명령으로 모터 · LED를 움직이고, 카메라로 찍은 사진을 Wi-Fi로 PC에 보낸다<br>사양 : 240MHz · 메모리 520KB · Wi-Fi 2.4GHz · 카메라 OV3660 (300만 화소)</td></tr>
-<tr><td align="center"><b>ESP32-CAM 확장보드</b><br><img src="images/parts/shield.png" width="110"></td><td>PC ↔ ESP32 중계. PC의 USB 신호를 ESP32가 알아듣는 신호(시리얼)로 바꿔 코드를 넣어 준다. 차에서는 ESP32-CAM을 꽂아 세우는 받침대 + 점퍼선을 꽂는 자리</td></tr>
-<tr><td align="center"><b>L298N 모터 드라이버</b><br><img src="images/parts/l298n.png" width="110"></td><td>ESP32의 약한 신호를 받아 배터리 전기로 모터를 돌린다. ESP32에도 5V 전원을 준다</td></tr>
-<tr><td align="center"><b>DC 모터 (2개)</b><br><img src="images/parts/motor.png" width="110"></td><td>왼쪽 · 오른쪽 바퀴를 따로 돌려서 앞 · 뒤 · 좌 · 우로 움직인다</td></tr>
-<tr><td align="center"><b>배터리 홀더</b><br><img src="images/parts/battery.png" width="110"></td><td>18650 배터리 2개 (7.4V). RC카 전체의 전원</td></tr>
-<tr><td align="center"><b>안테나</b><br><img src="images/parts/antenna.png" width="45"></td><td>Wi-Fi 신호를 더 잘 잡아서 영상이 끊기지 않게 한다</td></tr>
+<tr><th>부품</th><th>역할</th><th>설명</th></tr>
+<tr><td align="center"><b>ESP32-CAM 개발보드</b><br><img src="images/parts/esp32cam.png" width="110"></td><td><b>RC카의 두뇌</b></td><td>PC에서 온 명령으로 모터 · LED를 움직이고, 카메라로 찍은 사진을 Wi-Fi로 PC에 보낸다<br>사양 : 240MHz · 메모리 520KB · Wi-Fi 2.4GHz · 카메라 OV3660 (300만 화소)</td></tr>
+<tr><td align="center"><b>ESP32-CAM 확장보드</b><br><img src="images/parts/shield.png" width="110"></td><td><b>PC ↔ ESP32 중계</b></td><td>PC의 USB 신호를 ESP32가 알아듣는 신호(시리얼)로 바꿔 코드를 넣어 준다. 차에서는 ESP32-CAM을 꽂아 세우는 받침대 + 점퍼선을 꽂는 자리</td></tr>
+<tr><td align="center"><b>L298N 모터 드라이버</b><br><img src="images/parts/l298n.png" width="110"></td><td><b>모터에 힘을 주는 장치</b></td><td>ESP32의 약한 신호를 받아 배터리 전기로 모터를 돌린다. ESP32에도 5V 전원을 준다</td></tr>
+<tr><td align="center"><b>DC 모터 (2개)</b><br><img src="images/parts/motor.png" width="110"></td><td><b>바퀴를 돌리는 힘</b></td><td>왼쪽 · 오른쪽 바퀴를 따로 돌려서 앞 · 뒤 · 좌 · 우로 움직인다</td></tr>
+<tr><td align="center"><b>배터리 홀더</b><br><img src="images/parts/battery.png" width="110"></td><td><b>전원</b></td><td>18650 배터리 2개 (7.4V). 모터와 ESP32에 전기를 준다</td></tr>
+<tr><td align="center"><b>안테나</b><br><img src="images/parts/antenna.png" width="45"></td><td><b>Wi-Fi 신호 강화</b></td><td>Wi-Fi 신호를 더 잘 잡아서 영상이 끊기지 않게 한다</td></tr>
 </table>
 
 <details>
