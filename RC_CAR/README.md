@@ -13,7 +13,7 @@ PC와 RC카(ESP32-CAM)가 둘 다 **ROS 2 노드**가 되어, Wi-Fi로 **토픽*
 1. [전체 구성](#1-전체-구성)
 2. [하드웨어](#2-하드웨어)
 3. [통신 방법](#3-통신-방법)
-4. [기능별 구현](#4-기능별-구현) — 모터 · LED · 카메라 실시간 화면 (펼쳐서 보기)
+4. [기능별 구현](#4-기능별-구현) — 모터 · LED · 카메라 실시간 화면
 5. [최종 시연 영상](#5-최종-시연-영상)
 6. [폴더 구성 · 실행 방법](#6-폴더-구성--실행-방법)
 
@@ -101,12 +101,9 @@ PC와 RC카는 **토픽 3개**로만 대화합니다.
 
 ## 4. 기능별 구현
 
-> 기능은 하나씩 따로 만들고 마지막에 노드 2개(`rc_car_pub`, `rc_car_sub`)로 합쳤습니다. 그래서 펼친 블럭도의 노드 이름은 기능별 이름(`motor_pub`, `led_sub` …)입니다.
+> 기능은 하나씩 따로 만들고 마지막에 노드 2개(`rc_car_pub`, `rc_car_sub`)로 합쳤습니다. 그래서 아래 블럭도의 노드 이름은 기능별 이름(`motor_pub`, `led_sub` …)입니다.
 
-제목을 누르면 기능별 블럭도 · 키 · 코드가 펼쳐집니다.
-
-<details>
-<summary><b>🚗 모터 — 키보드로 앞 · 뒤 · 좌 · 우 이동, 속도 조절 (펼치기)</b></summary>
+### 4-1. 🚗 모터
 
 <p align="center"><img src="images/block_motor.png" width="100%"></p>
 
@@ -135,10 +132,7 @@ PC와 RC카는 **토픽 3개**로만 대화합니다.
 
 </details>
 
-</details>
-
-<details>
-<summary><b>💡 LED — 플래시 LED 켜기 · 끄기 · 밝기 조절 (펼치기)</b></summary>
+### 4-2. 💡 LED
 
 <p align="center"><img src="media/block_led.gif" width="100%"></p>
 
@@ -165,10 +159,7 @@ PC와 RC카는 **토픽 3개**로만 대화합니다.
 
 </details>
 
-</details>
-
-<details>
-<summary><b>📷 카메라 실시간 화면 — RC카 카메라 장면을 PC 창에 보여 주기 (펼치기)</b></summary>
+### 4-3. 📷 카메라 실시간 화면
 
 <p align="center"><img src="media/block_camera.gif" width="100%"></p>
 
@@ -201,8 +192,6 @@ RC카 앞에 달린 카메라가 찍은 장면을 **PC 창에 실시간으로** 
 **PC 쪽**
 
 <p align="center"><img src="images/code_cam_pub.png" width="100%"></p>
-
-</details>
 
 </details>
 
