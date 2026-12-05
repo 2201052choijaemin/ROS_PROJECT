@@ -53,23 +53,23 @@ PC와 RC카는 Wi-Fi로 연결되고, 둘 다 **ROS 2 노드**로 동작해서 *
 
 <table>
 <tr><th>부품</th><th>개수</th><th>역할</th><th colspan="2">사양 · 특징</th></tr>
-<tr><td align="center" rowspan="2"><b>ESP32-CAM 개발보드</b><br><img src="images/parts/esp32cam.png" width="110"></td><td align="center" rowspan="2">1</td><td rowspan="2"><b>RC카의 두뇌</b></td><td><b>사양</b></td><td>240MHz · 메모리 520KB · Wi-Fi 2.4GHz · 카메라 200만 화소</td></tr>
+<tr><td align="center" rowspan="2"><b>ESP32-CAM 개발보드</b><br><img src="images/parts/esp32cam.png" width="110"></td><td align="center" rowspan="2">1</td><td rowspan="2"><b>RC카의 두뇌</b></td><td><b>사양</b></td><td>240MHz · 메모리 520KB · Wi-Fi 2.4GHz · 카메라 OV3660 (300만 화소)</td></tr>
 <tr><td><b>특징</b></td><td>카메라 · Wi-Fi · LED가 보드 하나에 다 있음</td></tr>
-<tr><td align="center" rowspan="2"><b>ESP32-CAM 확장보드</b><br><img src="images/parts/shield.png" width="110"></td><td align="center" rowspan="2">1</td><td rowspan="2"><b>PC와 연결하는 받침대</b></td><td><b>사양</b></td><td>USB 단자</td></tr>
-<tr><td><b>특징</b></td><td>ESP32-CAM에 코드를 넣을 때 사용</td></tr>
-<tr><td align="center" rowspan="2"><b>L298N 모터 드라이버</b><br><img src="images/parts/l298n.png" width="110"></td><td align="center" rowspan="2">1</td><td rowspan="2"><b>모터에 힘을 주는 장치</b></td><td><b>사양</b></td><td>모터 2개 · 5~35V · 최대 2A</td></tr>
+<tr><td align="center" rowspan="2"><b>ESP32-CAM 확장보드</b><br><img src="images/parts/shield.png" width="110"></td><td align="center" rowspan="2">1</td><td rowspan="2"><b>ESP32-CAM 받침대</b></td><td><b>연결</b></td><td>점퍼선을 꽂는 핀 (모터 신호 4개 + 전원)</td></tr>
+<tr><td><b>특징</b></td><td>ESP32-CAM을 꽂아 차에 세워 고정. 처음 코드를 넣을 때는 USB로 PC와 연결</td></tr>
+<tr><td align="center" rowspan="2"><b>L298N 모터 드라이버</b><br><img src="images/parts/l298n.png" width="110"></td><td align="center" rowspan="2">1</td><td rowspan="2"><b>모터에 힘을 주는 장치</b></td><td><b>성능</b></td><td>모터 2개 · 5~35V · 최대 2A</td></tr>
 <tr><td><b>특징</b></td><td>ESP32 신호를 받아 배터리 전기로 모터를 돌림</td></tr>
-<tr><td align="center" rowspan="2"><b>DC 모터</b><br><img src="images/parts/motor.png" width="110"></td><td align="center" rowspan="2">2</td><td rowspan="2"><b>바퀴를 돌리는 힘</b></td><td><b>사양</b></td><td>기어 달린 DC 모터</td></tr>
+<tr><td align="center" rowspan="2"><b>DC 모터</b><br><img src="images/parts/motor.png" width="110"></td><td align="center" rowspan="2">2</td><td rowspan="2"><b>바퀴를 돌리는 힘</b></td><td><b>종류</b></td><td>기어 달린 DC 모터</td></tr>
 <tr><td><b>특징</b></td><td>좌우를 따로 돌려 방향 전환</td></tr>
-<tr><td align="center" rowspan="2"><b>바퀴</b><br><img src="images/parts/wheel.png" width="110"></td><td align="center" rowspan="2">2</td><td rowspan="2"><b>차를 굴러가게 함</b></td><td><b>사양</b></td><td>고무 타이어</td></tr>
+<tr><td align="center" rowspan="2"><b>바퀴</b><br><img src="images/parts/wheel.png" width="110"></td><td align="center" rowspan="2">2</td><td rowspan="2"><b>차를 굴러가게 함</b></td><td><b>재질</b></td><td>고무 타이어</td></tr>
 <tr><td><b>특징</b></td><td>모터 축에 끼움</td></tr>
-<tr><td align="center" rowspan="2"><b>배터리 홀더</b><br><img src="images/parts/battery.png" width="110"></td><td align="center" rowspan="2">1</td><td rowspan="2"><b>전원</b></td><td><b>사양</b></td><td>18650 배터리 2개 (7.4V)</td></tr>
+<tr><td align="center" rowspan="2"><b>배터리 홀더</b><br><img src="images/parts/battery.png" width="110"></td><td align="center" rowspan="2">1</td><td rowspan="2"><b>전원</b></td><td><b>전압</b></td><td>7.4V (18650 배터리 2개)</td></tr>
 <tr><td><b>특징</b></td><td>모터와 ESP32에 전기 공급</td></tr>
-<tr><td align="center" rowspan="2"><b>안테나</b><br><img src="images/parts/antenna.png" width="45"></td><td align="center" rowspan="2">1</td><td rowspan="2"><b>Wi-Fi 신호 강화</b></td><td><b>사양</b></td><td>2.4GHz</td></tr>
+<tr><td align="center" rowspan="2"><b>안테나</b><br><img src="images/parts/antenna.png" width="45"></td><td align="center" rowspan="2">1</td><td rowspan="2"><b>Wi-Fi 신호 강화</b></td><td><b>주파수</b></td><td>2.4GHz (Wi-Fi와 같음)</td></tr>
 <tr><td><b>특징</b></td><td>영상이 끊기지 않게 해 줌</td></tr>
-<tr><td align="center" rowspan="2"><b>범용 휠</b><br><img src="images/parts/caster.png" width="110"></td><td align="center" rowspan="2">1</td><td rowspan="2"><b>앞쪽 보조 바퀴</b></td><td><b>사양</b></td><td>쇠구슬 바퀴</td></tr>
+<tr><td align="center" rowspan="2"><b>범용 휠</b><br><img src="images/parts/caster.png" width="110"></td><td align="center" rowspan="2">1</td><td rowspan="2"><b>앞쪽 보조 바퀴</b></td><td><b>형태</b></td><td>쇠구슬 바퀴</td></tr>
 <tr><td><b>특징</b></td><td>어느 방향으로든 굴러감</td></tr>
-<tr><td align="center" rowspan="2"><b>아크릴 보드</b><br><img src="images/parts/acrylic.png" width="110"></td><td align="center" rowspan="2">2</td><td rowspan="2"><b>차체 (몸통)</b></td><td><b>사양</b></td><td>아크릴 판 2장</td></tr>
+<tr><td align="center" rowspan="2"><b>아크릴 보드</b><br><img src="images/parts/acrylic.png" width="110"></td><td align="center" rowspan="2">2</td><td rowspan="2"><b>차체 (몸통)</b></td><td><b>구성</b></td><td>아크릴 판 2장</td></tr>
 <tr><td><b>특징</b></td><td>부품을 나사로 고정</td></tr>
 <tr><td align="center"><b>기둥 · 나사 · 점퍼선</b></td><td align="center">—</td><td><b>조립 · 배선</b></td><td colspan="2">부품 고정 · 전선 연결</td></tr>
 </table>
@@ -91,7 +91,7 @@ PC와 RC카는 Wi-Fi로 연결되고, 둘 다 **ROS 2 노드**로 동작해서 *
 | `GPIO 12` | L298N **IN4** | 왼쪽 모터 | `MOTOR_L_PIN_2` |
 | `5V`, `GND` | L298N **+5V**, **GND** | ESP32 전원 | |
 | `GPIO 4` | 플래시 LED (보드에 연결됨) | LED 밝기 | `LED_GPIO_NUM` |
-| 카메라 핀 16개 | OV2640 (보드에 연결됨) | 사진 | `Y2~Y9`, `XCLK` … |
+| 카메라 핀 16개 | OV3660 (보드에 연결됨) | 사진 | `Y2~Y9`, `XCLK` … |
 
 > 배터리 + / − → L298N **VDD / GND**. L298N이 만든 **5V**로 ESP32도 같이 켭니다.
 
@@ -784,7 +784,7 @@ ESP32 핀은 **켜짐 / 꺼짐**만 낼 수 있어서, **아주 빠르게 켰다
 
 | 단계 | 어디서 | 무엇을 | 코드 |
 |---|---|---|---|
-| ① | ESP32 카메라 | OV2640이 찍고 **칩 안에서 JPEG 압축** (800×600, 품질 10, 약 30KB) | `camera_init()` |
+| ① | ESP32 카메라 | OV3660이 찍고 **칩 안에서 JPEG 압축** (800×600, 품질 10, 약 30KB) | `camera_init()` |
 | ② | ESP32 `rc_car_sub` | **10Hz 타이머**가 100ms마다 `timer_callback()` | `rclc_timer_init_default` |
 | ③ | ESP32 → Agent | `CompressedImage`에 담아 `/rc_car/image/compressed` **발행** → **1.4KB 조각 약 20개**로 Wi-Fi 전송 (reliable: 빠지면 다시 보냄) | `publish_frame()` |
 | ④ | Agent | 조각을 합쳐 ROS 2 토픽에 올림 | (Agent) |
@@ -841,7 +841,7 @@ ESP32 핀은 **켜짐 / 꺼짐**만 낼 수 있어서, **아주 빠르게 켰다
 micro-ROS의 best-effort는 메시지 1개가 **MTU(1400B) 이하**여야 합니다. 사진은 약 30KB라 조각을 나눠야 하고, 조각 나누기는 reliable에서만 됩니다.
 
 **④ 왜 동영상(H.264)이 아니라 JPEG 사진을 한 장씩?**
-ESP32에는 **H.264 인코더가 없습니다.** 대신 OV2640 카메라 칩이 **JPEG 압축을 직접** 해 주므로 ESP32는 CPU를 거의 쓰지 않고 사진을 보낼 수 있습니다. ROS 2에도 JPEG을 담는 표준 타입(`sensor_msgs/CompressedImage`)이 있어서 PC에서 바로 풀어 볼 수 있습니다.
+ESP32에는 **H.264 인코더가 없습니다.** 대신 OV3660 카메라 칩이 **JPEG 압축을 직접** 해 주므로 ESP32는 CPU를 거의 쓰지 않고 사진을 보낼 수 있습니다. ROS 2에도 JPEG을 담는 표준 타입(`sensor_msgs/CompressedImage`)이 있어서 PC에서 바로 풀어 볼 수 있습니다.
 
 **⑤ 왜 800×600, 품질 10, 10Hz인가 (ESP32 한계 안에서 고른 값)**
 
