@@ -101,9 +101,7 @@ PC와 RC카는 **토픽 3개**로만 대화합니다.
 
 **통신 경로**
 
-```
-PC 노드 rc_car_pub ⇄ (ROS 2) ⇄ micro-ROS Agent ⇄ (Wi-Fi · UDP 8888) ⇄ ESP32 노드 rc_car_sub
-```
+<p align="center"><img src="images/comm_path.png" width="100%"></p>
 
 **통신에 사용한 것**
 
