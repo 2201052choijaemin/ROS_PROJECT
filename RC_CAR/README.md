@@ -64,9 +64,9 @@ PC와 RC카는 Wi-Fi로 연결되고, 둘 다 **ROS 2 노드**로 동작해서 *
 <details>
 <summary><b>📷 실제로 조립한 RC카 보기</b></summary>
 <p align="center"><img src="images/02_car_parts.png" width="100%"></p>
-</details>
 
-**📖 처음 보는 말 정리** (위 표와 그림에 나오는 말)
+<details>
+<summary><b>📖 처음 보는 말 정리</b> (위 표와 그림에 나오는 말)</summary>
 
 | 말 | 뜻 |
 |---|---|
@@ -91,6 +91,9 @@ PC와 RC카는 Wi-Fi로 연결되고, 둘 다 **ROS 2 노드**로 동작해서 *
 | **노드 (`rc_car_sub`)** | ROS에서 일하는 프로그램 하나. `rc_car_sub` 는 RC카 안에서 도는 노드 이름 |
 | **WSL2 · Ubuntu 24.04** | Windows 안에서 리눅스(Ubuntu)를 돌리는 기능. ROS 2를 여기서 실행한다 |
 | **OTA** | 선을 꽂지 않고 Wi-Fi로 코드를 넣는 방법 (Over-The-Air) |
+
+</details>
+</details>
 
 ### 2-2. 하드웨어 연결
 
