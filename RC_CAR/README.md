@@ -111,7 +111,7 @@ PC와 RC카는 Wi-Fi로 연결되고, 둘 다 **ROS 2 노드**로 동작해서 *
 
 ### 3-1. 전체 블럭도
 
-<p align="center"><img src="media/overall_block_v3.gif" width="100%"></p>
+<p align="center"><img src="media/overall_block_v4.gif" width="100%"></p>
 
 | | PC | RC카 |
 |---|---|---|
