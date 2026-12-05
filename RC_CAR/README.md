@@ -53,25 +53,25 @@ PC와 RC카는 Wi-Fi로 연결되고, 둘 다 **ROS 2 노드**로 동작해서 *
 
 <table>
 <tr><th>부품</th><th>개수</th><th>역할</th><th colspan="2">사양 · 특징</th></tr>
-<tr><td align="center" rowspan="2"><b>ESP32-CAM 개발보드</b><br><img src="images/parts/esp32cam.png" width="110"></td><td align="center" rowspan="2">1</td><td rowspan="2"><b>RC카의 두뇌</b></td><td><b>사양</b></td><td>240MHz 듀얼코어 · 메모리 520KB (+ 사진용 4MB) · Wi-Fi 2.4GHz · 카메라 OV2640 (200만 화소)</td></tr>
-<tr><td><b>특징</b></td><td>카메라 · Wi-Fi · 플래시 LED가 한 보드에 다 들어 있다. 이 안에서 ROS 노드 <code>rc_car_sub</code> 가 돈다</td></tr>
-<tr><td align="center" rowspan="2"><b>ESP32-CAM 확장보드</b><br><img src="images/parts/shield.png" width="110"></td><td align="center" rowspan="2">1</td><td rowspan="2"><b>PC와 연결하는 받침대</b></td><td><b>사양</b></td><td>USB 단자 · CH340 (USB 통신 칩)</td></tr>
-<tr><td><b>특징</b></td><td>ESP32-CAM에는 USB 단자가 없어서, 처음 코드를 넣을 때 이 위에 꽂아 PC와 연결한다</td></tr>
-<tr><td align="center" rowspan="2"><b>L298N 모터 드라이버</b><br><img src="images/parts/l298n.png" width="110"></td><td align="center" rowspan="2">1</td><td rowspan="2"><b>모터에 힘을 주는 장치</b></td><td><b>사양</b></td><td>모터 2개 연결 · 모터 전원 5~35V · 최대 2A</td></tr>
-<tr><td><b>특징</b></td><td>ESP32 신호는 약해서 모터를 직접 못 돌린다. 신호를 받아 배터리 전기로 대신 돌려 준다. ESP32에도 5V 전원을 준다</td></tr>
+<tr><td align="center" rowspan="2"><b>ESP32-CAM 개발보드</b><br><img src="images/parts/esp32cam.png" width="110"></td><td align="center" rowspan="2">1</td><td rowspan="2"><b>RC카의 두뇌</b></td><td><b>사양</b></td><td>240MHz · 메모리 520KB · Wi-Fi 2.4GHz · 카메라 200만 화소</td></tr>
+<tr><td><b>특징</b></td><td>카메라 · Wi-Fi · LED가 보드 하나에 다 있음</td></tr>
+<tr><td align="center" rowspan="2"><b>ESP32-CAM 확장보드</b><br><img src="images/parts/shield.png" width="110"></td><td align="center" rowspan="2">1</td><td rowspan="2"><b>PC와 연결하는 받침대</b></td><td><b>사양</b></td><td>USB 단자</td></tr>
+<tr><td><b>특징</b></td><td>ESP32-CAM에 코드를 넣을 때 사용</td></tr>
+<tr><td align="center" rowspan="2"><b>L298N 모터 드라이버</b><br><img src="images/parts/l298n.png" width="110"></td><td align="center" rowspan="2">1</td><td rowspan="2"><b>모터에 힘을 주는 장치</b></td><td><b>사양</b></td><td>모터 2개 · 5~35V · 최대 2A</td></tr>
+<tr><td><b>특징</b></td><td>ESP32 신호를 받아 배터리 전기로 모터를 돌림</td></tr>
 <tr><td align="center" rowspan="2"><b>DC 모터</b><br><img src="images/parts/motor.png" width="110"></td><td align="center" rowspan="2">2</td><td rowspan="2"><b>바퀴를 돌리는 힘</b></td><td><b>사양</b></td><td>기어 달린 DC 모터</td></tr>
-<tr><td><b>특징</b></td><td>왼쪽 · 오른쪽을 따로 돌려서 전진 · 후진 · 회전</td></tr>
+<tr><td><b>특징</b></td><td>좌우를 따로 돌려 방향 전환</td></tr>
 <tr><td align="center" rowspan="2"><b>바퀴</b><br><img src="images/parts/wheel.png" width="110"></td><td align="center" rowspan="2">2</td><td rowspan="2"><b>차를 굴러가게 함</b></td><td><b>사양</b></td><td>고무 타이어</td></tr>
-<tr><td><b>특징</b></td><td>모터 축에 바로 끼운다</td></tr>
-<tr><td align="center" rowspan="2"><b>배터리 홀더</b><br><img src="images/parts/battery.png" width="110"></td><td align="center" rowspan="2">1</td><td rowspan="2"><b>전원</b></td><td><b>사양</b></td><td>18650 배터리 2개 → 약 7.4V</td></tr>
-<tr><td><b>특징</b></td><td>L298N으로 들어가서 모터와 ESP32에 전기를 나눠 준다</td></tr>
-<tr><td align="center" rowspan="2"><b>안테나</b><br><img src="images/parts/antenna.png" width="45"></td><td align="center" rowspan="2">1</td><td rowspan="2"><b>Wi-Fi 신호 강화</b></td><td><b>사양</b></td><td>2.4GHz 외부 안테나</td></tr>
-<tr><td><b>특징</b></td><td>사진을 1초에 10장 보내기 때문에 신호가 세야 끊기지 않는다</td></tr>
+<tr><td><b>특징</b></td><td>모터 축에 끼움</td></tr>
+<tr><td align="center" rowspan="2"><b>배터리 홀더</b><br><img src="images/parts/battery.png" width="110"></td><td align="center" rowspan="2">1</td><td rowspan="2"><b>전원</b></td><td><b>사양</b></td><td>18650 배터리 2개 (7.4V)</td></tr>
+<tr><td><b>특징</b></td><td>모터와 ESP32에 전기 공급</td></tr>
+<tr><td align="center" rowspan="2"><b>안테나</b><br><img src="images/parts/antenna.png" width="45"></td><td align="center" rowspan="2">1</td><td rowspan="2"><b>Wi-Fi 신호 강화</b></td><td><b>사양</b></td><td>2.4GHz</td></tr>
+<tr><td><b>특징</b></td><td>영상이 끊기지 않게 해 줌</td></tr>
 <tr><td align="center" rowspan="2"><b>범용 휠</b><br><img src="images/parts/caster.png" width="110"></td><td align="center" rowspan="2">1</td><td rowspan="2"><b>앞쪽 보조 바퀴</b></td><td><b>사양</b></td><td>쇠구슬 바퀴</td></tr>
-<tr><td><b>특징</b></td><td>어느 방향으로든 굴러가서 회전을 방해하지 않는다</td></tr>
+<tr><td><b>특징</b></td><td>어느 방향으로든 굴러감</td></tr>
 <tr><td align="center" rowspan="2"><b>아크릴 보드</b><br><img src="images/parts/acrylic.png" width="110"></td><td align="center" rowspan="2">2</td><td rowspan="2"><b>차체 (몸통)</b></td><td><b>사양</b></td><td>아크릴 판 2장</td></tr>
-<tr><td><b>특징</b></td><td>부품들을 나사로 고정하는 판</td></tr>
-<tr><td align="center"><b>기둥 · 나사 · 점퍼선</b></td><td align="center">—</td><td><b>조립 · 배선</b></td><td colspan="2">부품을 고정하고 전선으로 연결</td></tr>
+<tr><td><b>특징</b></td><td>부품을 나사로 고정</td></tr>
+<tr><td align="center"><b>기둥 · 나사 · 점퍼선</b></td><td align="center">—</td><td><b>조립 · 배선</b></td><td colspan="2">부품 고정 · 전선 연결</td></tr>
 </table>
 
 <details>
