@@ -169,11 +169,11 @@ PC와 RC카는 **토픽 3개**로만 대화합니다.
 <details>
 <summary><b>📄 LED 코드 보기</b></summary>
 
-**RC카 쪽**
+**RC카 쪽 (`rc_car_sub.cpp`)**
 
 <p align="center"><img src="images/code_led_sub.png" width="100%"></p>
 
-**PC 쪽**
+**PC 쪽 (`rc_car_pub.cpp`)**
 
 <p align="center"><img src="images/code_led_pub.png" width="100%"></p>
 
@@ -205,11 +205,11 @@ RC카 앞에 달린 카메라가 찍은 장면을 **PC 창에 실시간으로** 
 <details>
 <summary><b>📄 카메라 코드 보기</b></summary>
 
-**RC카 쪽**
+**RC카 쪽 (`rc_car_sub.cpp`)**
 
 <p align="center"><img src="images/code_cam_sub.png" width="100%"></p>
 
-**PC 쪽**
+**PC 쪽 (`rc_car_pub.cpp`)**
 
 <p align="center"><img src="images/code_cam_pub.png" width="100%"></p>
 
@@ -295,5 +295,9 @@ RC_CAR/
 ~/microros_ws/start_agent.sh     # 1) Agent 켜기 → RC카 전원 ON
 ros2 run rc_car rc_car_pub       # 2) PC 노드 실행 → 키 입력으로 조종
 ```
+
+**전체 코드** (기능을 하나로 합친 최종 코드)
+- RC카(ESP32) 노드: [src/rc_car/src/rc_car_sub.cpp](src/rc_car/src/rc_car_sub.cpp) — 모터 + LED + 카메라
+- PC 노드: [src/rc_car/src/rc_car_pub.cpp](src/rc_car/src/rc_car_pub.cpp) — 키보드 조종 + 화면
 
 처음부터 설치하는 방법은 [docs/SETUP.md](docs/SETUP.md)에 있습니다.
