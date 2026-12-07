@@ -223,6 +223,28 @@ RC카 앞에 달린 카메라가 찍은 장면을 **PC 창에 실시간으로** 
 
 https://github.com/user-attachments/assets/a8bcaeb4-0690-4373-89fd-e8d65dec5532
 
+### 전체 코드
+
+모터 · LED · 카메라를 하나로 합친 **최종 코드**입니다. 같은 색 = 같은 일, 번호 = 오른쪽 설명.
+
+- RC카(ESP32) 노드: [src/rc_car/src/rc_car_sub.cpp](src/rc_car/src/rc_car_sub.cpp) — 모터 + LED + 카메라
+- PC 노드: [src/rc_car/src/rc_car_pub.cpp](src/rc_car/src/rc_car_pub.cpp) — 키보드 조종 + 화면
+
+<details>
+<summary><b>📄 RC카 쪽 전체 코드 보기 (<code>rc_car_sub.cpp</code>, 323줄)</b></summary>
+
+<p align="center"><img src="images/full_sub_1.png" width="100%"></p>
+<p align="center"><img src="images/full_sub_2.png" width="100%"></p>
+
+</details>
+
+<details>
+<summary><b>📄 PC 쪽 전체 코드 보기 (<code>rc_car_pub.cpp</code>, 169줄)</b></summary>
+
+<p align="center"><img src="images/full_pub.png" width="100%"></p>
+
+</details>
+
 ---
 
 ## 6. 개발하며 해결한 문제
@@ -295,9 +317,5 @@ RC_CAR/
 ~/microros_ws/start_agent.sh     # 1) Agent 켜기 → RC카 전원 ON
 ros2 run rc_car rc_car_pub       # 2) PC 노드 실행 → 키 입력으로 조종
 ```
-
-**전체 코드** (기능을 하나로 합친 최종 코드)
-- RC카(ESP32) 노드: [src/rc_car/src/rc_car_sub.cpp](src/rc_car/src/rc_car_sub.cpp) — 모터 + LED + 카메라
-- PC 노드: [src/rc_car/src/rc_car_pub.cpp](src/rc_car/src/rc_car_pub.cpp) — 키보드 조종 + 화면
 
 처음부터 설치하는 방법은 [docs/SETUP.md](docs/SETUP.md)에 있습니다.
